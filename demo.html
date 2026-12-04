@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Live Preview — Star3D Offline Event Lucky Draw</title>
+  <style>
+    :root { --gold: #ffd97d; --cyan: #5ee7ff; }
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      font-family: "Inter", "Segoe UI", system-ui, sans-serif; color: #fff8e7;
+      background: radial-gradient(circle at 50% 35%, #5c060e 0%, #2b0307 52%, #140103 100%);
+      transition: background 0.5s ease;
+    }
+    body.cyber { background: radial-gradient(circle at 50% 35%, #0a1c42 0%, #040b1f 52%, #020510 100%); }
+    .demo-banner {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 40;
+      background: rgba(15, 23, 42, 0.92); border-bottom: 1px solid rgba(255, 217, 125, 0.4);
+      padding: 10px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      font-size: 13px; color: #e2e8f0; flex-wrap: wrap;
+    }
+    .demo-banner b { color: var(--gold); }
+    .demo-actions { display: flex; gap: 10px; align-items: center; }
+    .d-btn {
+      padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 700;
+      cursor: pointer; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.08); color: #fff; text-decoration: none;
+    }
+    .d-btn.cta { background: linear-gradient(135deg, #ffe299, #f59e0b); color: #3a1000; border: none; }
+    canvas { position: fixed; inset: 0; width: 100%; height: 100%; }
+    .stage-title {
+      position: fixed; top: 68px; left: 50%; transform: translateX(-50%); z-index: 10; text-align: center; pointer-events: none;
+    }
+    .stage-title h1 {
+      font-size: clamp(22px, 3vw, 40px); font-weight: 900; letter-spacing: 2px;
+      background: linear-gradient(180deg, #fff, var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    body.cyber .stage-title h1 { background: linear-gradient(180deg, #fff, var(--cyan)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .stage-title p { font-size: 13px; color: rgba(255, 255, 255, 0.72); letter-spacing: 3px; margin-top: 4px; }
+    .dock {
+      position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%); z-index: 15; display: flex; gap: 12px;
+    }
+    .cta-big {
+      padding: 15px 40px; border-radius: 999px; border: none; font-size: 18px; font-weight: 900; letter-spacing: 2px; cursor: pointer;
+      background: linear-gradient(135deg, #ffe299, #f5b642, #d98218); color: #451000;
+      box-shadow: 0 12px 32px rgba(255, 196, 77, 0.45);
+    }
+    .cta-big.running { background: linear-gradient(135deg, #ff6b6b, #ff3b30); color: #fff; }
+    .modal {
+      position: fixed; inset: 0; z-index: 30; background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal.show { display: flex; }
+    .modal-box {
+      background: rgba(30, 8, 12, 0.92); border: 2px solid var(--gold); border-radius: 22px; padding: 32px 36px; text-align: center; max-width: 480px; width: 100%;
+    }
+    body.cyber .modal-box { background: rgba(7, 20, 48, 0.94); border-color: var(--cyan); }
+    .winner-name { font-size: 34px; font-weight: 900; color: var(--gold); margin: 14px 0 6px; }
+    body.cyber .winner-name { color: var(--cyan); }
+  </style>
+</head>
+<body>
+  <div class="demo-banner">
+    <div>✦ <b>Interactive Preview Mode</b> (20 Demo Attendees) — Full Pro Edition unlocks Custom Branding, 2,000+ Excel Import, Power-Loss Recovery &amp; CSV Export.</div>
+    <div class="demo-actions">
+      <button class="d-btn" id="themeBtn">🎨 Switch Theme</button>
+      <a class="d-btn" href="index.html">← Back to Overview</a>
+      <a class="d-btn cta" href="index.html#pricing">Get Full Offline Version ($14.90)</a>
+    </div>
+  </div>
+
+  <div class="stage-title">
+    <h1>2027 ANNUAL GALA · LIVE PREVIEW</h1>
+    <p>PRESS SPACE OR CLICK BELOW TO TEST 3D ENGINE</p>
+  </div>
+
+  <canvas id="c"></canvas>
+
+  <div class="dock">
+    <button class="cta-big" id="drawBtn">START DEMO DRAW</button>
+  </div>
+
+  <div class="modal" id="modal">
+    <div class="modal-box">
+      <div style="font-size:13px;letter-spacing:2px;opacity:.85;">🎉 DEMO WINNER REVEALED</div>
+      <div class="winner-name" id="winName">Alex Morgan</div>
+      <div style="font-size:14px;opacity:.8;margin-bottom:22px;" id="winDept">Engineering</div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <button class="d-btn" id="closeModal" style="padding:10px 20px;">Try Again</button>
+        <a class="d-btn cta" href="index.html#pricing" style="padding:10px 20px;">Unlock Full Edition</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const demo = [
+        ["Alex Morgan","Engineering"],["Emma Carter","Product"],["Liam Bennett","Marketing"],["Olivia Brooks","Finance"],
+        ["Noah Hayes","Design"],["Sophia Parker","Operations"],["Ethan Reed","Sales"],["Mia Foster","HR"],
+        ["Lucas Rivera","Engineering"],["Ava Cooper","Product"],["Mason Ward","Marketing"],["Chloe Turner","Design"],
+        ["Daniel Ross","Finance"],["Grace Collins","Operations"],["Henry Bailey","Engineering"],["Ella Price","Sales"],
+        ["Owen Gray","Product"],["Zoe James","HR"],["Leo Watson","Engineering"],["Hannah Kelly","Marketing"]
+      ];
+      const canvas = document.getElementById("c"), ctx = canvas.getContext("2d");
+      let W, H, dpr, cyber = false, rolling = false, rotY = 0, speed = 0.005, target = 0.005, t = 0;
+      const nodes = [];
+      const ga = Math.PI * (3 - Math.sqrt(5));
+      for (let i = 0; i < 40; i++) {
+        const y = 1 - (i / 39) * 2, r = Math.sqrt(Math.max(0, 1 - y * y)), th = ga * i, p = demo[i % demo.length];
+        nodes.push({ bx: Math.cos(th)*r, by: y, bz: Math.sin(th)*r, name: p[0], dept: p[1] });
+      }
+      function resize() {
+        W = innerWidth; H = innerHeight; dpr = Math.min(devicePixelRatio || 1, 2);
+        canvas.width = W * dpr; canvas.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      addEventListener("resize", resize); resize();
+
+      function loop() {
+        t++; ctx.clearRect(0, 0, W, H);
+        speed += (target - speed) * 0.06; rotY += speed;
+        const cx = W/2, cy = H/2 + 20, R = Math.min(W*0.26, H*0.32, 270);
+        const cy1 = Math.cos(rotY), sy1 = Math.sin(rotY), rx = 0.16 + Math.sin(t*0.008)*0.1, cx1 = Math.cos(rx), sx1 = Math.sin(rx);
+        const proj = nodes.map(n => {
+          const x0 = n.bx*R, y0 = n.by*R, z0 = n.bz*R;
+          const x1 = x0*cy1 - z0*sy1, z1 = x0*sy1 + z0*cy1;
+          const y2 = y0*cx1 - z1*sx1, z2 = y0*sx1 + z1*cx1;
+          const sc = 760 / (760 - z2);
+          return { x: cx + x1*sc, y: cy + y2*sc, z: z2, sc, name: n.name, dept: n.dept };
+        }).sort((a, b) => a.z - b.z);
+        proj.forEach(p => {
+          const dr = (p.z + R) / (2 * R), w = 122*p.sc, h = 44*p.sc;
+          ctx.save(); ctx.globalAlpha = Math.max(0.18, 0.18 + dr*0.85);
+          ctx.fillStyle = cyber ? "rgba(14,52,115,0.88)" : "rgba(142,18,28,0.88)";
+          ctx.strokeStyle = cyber ? "#5ee7ff" : "#ffd97d"; ctx.lineWidth = 1.2*p.sc;
+          ctx.beginPath(); ctx.roundRect(p.x-w/2, p.y-h/2, w, h, 8*p.sc); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = "#fff"; ctx.font = `700 ${Math.max(10, Math.round(13*p.sc))}px Inter,sans-serif`;
+          ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(p.name, p.x, p.y - 5*p.sc);
+          ctx.fillStyle = cyber ? "#a5f3fc" : "#fde68a"; ctx.font = `${Math.max(8, Math.round(9.5*p.sc))}px Inter,sans-serif`;
+          ctx.fillText(p.dept, p.x, p.y + 10*p.sc); ctx.restore();
+        });
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+
+      const drawBtn = document.getElementById("drawBtn"), modal = document.getElementById("modal");
+      function toggle() {
+        if (modal.classList.contains("show")) { modal.classList.remove("show"); return; }
+        if (!rolling) { rolling = true; target = 0.09; drawBtn.textContent = "STOP & REVEAL"; drawBtn.classList.add("running"); }
+        else {
+          rolling = false; target = 0.005; drawBtn.textContent = "START DEMO DRAW"; drawBtn.classList.remove("running");
+          const pick = demo[Math.floor(Math.random() * demo.length)];
+          document.getElementById("winName").textContent = pick[0];
+          document.getElementById("winDept").textContent = pick[1];
+          modal.classList.add("show");
+        }
+      }
+      drawBtn.onclick = toggle;
+      document.getElementById("closeModal").onclick = () => modal.classList.remove("show");
+      document.getElementById("themeBtn").onclick = () => { cyber = !cyber; document.body.classList.toggle("cyber", cyber); };
+      addEventListener("keydown", e => { if (e.code === "Space") { e.preventDefault(); toggle(); } });
+    })();
+  </script>
+</body>
+</html>

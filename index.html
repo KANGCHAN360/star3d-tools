@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Star3D Tools — Offline 3D Event Lucky Draw & Productivity Micro-Tools</title>
+  <meta name="description" content="100% offline, single-file HTML5 micro-tools for corporate events and office productivity. Zero installation, zero cloud uploads, one-time lifetime license." />
+  <style>
+    :root {
+      --bg: #080c17;
+      --bg-card: #111827;
+      --border: rgba(255, 217, 125, 0.22);
+      --gold: #ffd97d;
+      --gold-deep: #d98e22;
+      --cyan: #5ee7ff;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 50% 0%, #1c1024 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(8, 12, 23, 0.82); backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 70px;
+    }
+    .logo {
+      font-size: 20px; font-weight: 900; letter-spacing: 0.5px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .logo span {
+      background: linear-gradient(135deg, #fff, var(--gold));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .nav-links { display: flex; gap: 26px; font-size: 14px; color: var(--muted); }
+    .nav-links a:hover { color: var(--gold); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 24px; border-radius: 999px; font-weight: 700; font-size: 15px;
+      cursor: pointer; border: none; transition: transform 0.18s ease, box-shadow 0.2s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #ffe399, #f5b642 55%, #d98218);
+      color: #3a1000; box-shadow: 0 10px 28px rgba(245, 182, 66, 0.35);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(245, 182, 66, 0.48); }
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.06); color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+    .hero { padding: 84px 0 64px; text-align: center; }
+    .pill {
+      display: inline-block; padding: 6px 16px; border-radius: 999px;
+      background: rgba(255, 217, 125, 0.12); border: 1px solid rgba(255, 217, 125, 0.4);
+      color: var(--gold); font-size: 13px; font-weight: 700; margin-bottom: 22px;
+    }
+    .hero h1 {
+      font-size: clamp(34px, 5vw, 60px); font-weight: 900; line-height: 1.12;
+      max-width: 880px; margin: 0 auto 20px; letter-spacing: -0.5px;
+    }
+    .hero h1 em {
+      font-style: normal;
+      background: linear-gradient(135deg, #fff 10%, var(--gold) 70%, var(--gold-deep));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      max-width: 680px; margin: 0 auto 34px; font-size: 18px; color: var(--muted);
+    }
+    .hero-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+    .hero-preview {
+      margin-top: 50px; border-radius: 22px; overflow: hidden;
+      border: 2px solid rgba(255, 217, 125, 0.45);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.65), 0 0 60px rgba(255, 188, 66, 0.16);
+      background: #140205;
+    }
+    .hero-preview img { width: 100%; display: block; }
+
+    .trust-strip {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px; margin: 48px 0 20px;
+    }
+    .trust-item {
+      background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px; padding: 18px; text-align: center;
+    }
+    .trust-item b { display: block; color: var(--gold); font-size: 16px; margin-bottom: 4px; }
+    .trust-item span { font-size: 13px; color: var(--muted); }
+
+    section { padding: 76px 0; }
+    .sec-head { text-align: center; max-width: 680px; margin: 0 auto 48px; }
+    .sec-head h2 { font-size: clamp(26px, 3.2vw, 38px); font-weight: 900; margin-bottom: 12px; }
+    .sec-head p { color: var(--muted); font-size: 16px; }
+
+    .feature-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 22px;
+    }
+    .f-card {
+      background: var(--bg-card); border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 18px; padding: 26px;
+    }
+    .f-icon { font-size: 30px; margin-bottom: 12px; }
+    .f-card h3 { font-size: 18px; margin-bottom: 8px; color: #fff; }
+    .f-card p { font-size: 14px; color: var(--muted); }
+
+    .pricing-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 26px; max-width: 820px; margin: 0 auto;
+    }
+    .p-card {
+      background: var(--bg-card); border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 22px; padding: 34px 28px; display: flex; flex-direction: column;
+    }
+    .p-card.featured {
+      border: 2px solid var(--gold);
+      box-shadow: 0 20px 60px rgba(255, 196, 77, 0.18);
+      position: relative;
+    }
+    .p-badge {
+      position: absolute; top: -13px; right: 24px;
+      background: linear-gradient(135deg, #ffe399, #f59e0b); color: #3a1000;
+      font-size: 12px; font-weight: 800; padding: 4px 12px; border-radius: 999px;
+    }
+    .p-name { font-size: 20px; font-weight: 800; margin-bottom: 8px; }
+    .p-price { font-size: 44px; font-weight: 900; color: var(--gold); margin-bottom: 6px; }
+    .p-price small { font-size: 14px; color: var(--muted); font-weight: 500; }
+    .p-sub { font-size: 14px; color: var(--muted); margin-bottom: 22px; }
+    .p-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; flex: 1; font-size: 14px; }
+    .p-list li::before { content: "✓ "; color: #34d399; font-weight: 900; }
+
+    .faq-list { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    .faq-item {
+      background: var(--bg-card); border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px; padding: 20px 22px;
+    }
+    .faq-item h4 { font-size: 16px; margin-bottom: 6px; color: var(--gold); }
+    .faq-item p { font-size: 14px; color: var(--muted); }
+
+    .contact-box {
+      max-width: 760px; margin: 0 auto; text-align: center;
+      background: linear-gradient(135deg, rgba(255, 217, 125, 0.09), rgba(94, 231, 255, 0.07));
+      border: 1px solid var(--border); border-radius: 22px; padding: 40px 28px;
+    }
+    .contact-box h2 { font-size: 28px; margin-bottom: 10px; }
+    .contact-box p { color: var(--muted); margin-bottom: 18px; }
+    .email-pill {
+      display: inline-block; padding: 10px 22px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08); border: 1px solid var(--gold);
+      color: var(--gold); font-weight: 700; font-size: 16px;
+    }
+
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 36px 0 48px; color: var(--muted); font-size: 13px;
+    }
+    .footer-inner {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;
+    }
+    .legal-links { display: flex; gap: 20px; flex-wrap: wrap; }
+    .legal-links a:hover { color: var(--gold); }
+
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="logo" href="index.html">✦ <span>Star3D Tools</span></a>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Support</a>
+      </nav>
+      <a class="btn btn-primary" href="#pricing" style="padding:9px 18px;font-size:14px;">Get Lifetime License</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="pill">✦ Single-File HTML5 Event Software · Zero Internet Required</div>
+        <h1>Run Stunning <em>3D Offline Lucky Draws</em> on Any Big Screen</h1>
+        <p>
+          Star3D Offline Event Lucky Draw is a standalone, single-file HTML5 raffle &amp; prize draw application built for company annual parties, holiday galas, and live conferences. Double-click to run on Windows or Mac—no installation, no subscriptions, and 100% local data privacy.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#pricing">Buy Lifetime Edition — $14.90</a>
+          <a class="btn btn-outline" href="demo.html">▶ Try Interactive Live Preview</a>
+        </div>
+
+        <div class="hero-preview">
+          <img src="assets/en_gold.png" alt="Star3D Offline Event Lucky Draw 3D Sphere Preview" />
+        </div>
+
+        <div class="trust-strip">
+          <div class="trust-item"><b>100% Offline Engine</b><span>Zero Wi-Fi needed at event venues</span></div>
+          <div class="trust-item"><b>Zero Installation</b><span>Runs natively in Chrome, Edge &amp; Safari</span></div>
+          <div class="trust-item"><b>Power-Loss Recovery</b><span>Auto-saves all winners locally</span></div>
+          <div class="trust-item"><b>Instant Digital Delivery</b><span>One-time payment, lifetime use</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Engineered So Your Live Event Never Fails</h2>
+          <p>Eliminate hotel Wi-Fi outages, antivirus false alarms, and overpriced yearly SaaS subscriptions.</p>
+        </div>
+        <div class="feature-grid">
+          <div class="f-card">
+            <div class="f-icon">🌐</div>
+            <h3>True 3D Particle Sphere Engine</h3>
+            <p>Smooth 60fps HTML5 Canvas 3D sphere rotation with confetti bursts and synthesized Web Audio sound effects—zero external CDN dependencies.</p>
+          </div>
+          <div class="f-card">
+            <div class="f-icon">🎨</div>
+            <h3>Dual Luxury Stage Themes</h3>
+            <p>Switch instantly between <b>Royal Gold</b> (classic gala elegance) and <b>Cyber Neon</b> (modern tech conference aesthetic), plus upload your own company logo.</p>
+          </div>
+          <div class="f-card">
+            <div class="f-icon">📋</div>
+            <h3>1-Second Excel Copy-Paste Import</h3>
+            <p>Copy Name &amp; Department columns straight from Excel or Google Sheets and paste into the visual control panel. Handles 2,000+ attendees smoothly.</p>
+          </div>
+          <div class="f-card">
+            <div class="f-icon">🛡</div>
+            <h3>Crash &amp; Power-Loss Auto-Recovery</h3>
+            <p>Every draw is saved instantly to local storage. Even if the venue laptop restarts or closes accidentally, reopening restores 100% of progress.</p>
+          </div>
+          <div class="f-card">
+            <div class="f-icon">🔒</div>
+            <h3>Cryptographic Fair Randomness</h3>
+            <p>Uses browser <code>crypto.getRandomValues</code> Fisher-Yates shuffling with duplicate-winner prevention and 1-click "Void &amp; Redraw" for absent winners.</p>
+          </div>
+          <div class="f-card">
+            <div class="f-icon">📥</div>
+            <h3>1-Click CSV Winner Export</h3>
+            <p>Download a clean, UTF-8 BOM Excel-compatible winner report immediately after the event, plus upload custom local MP3 event music.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Simple One-Time Pricing. No Subscriptions.</h2>
+          <p>Pay once, download immediately, and reuse for unlimited company events and parties forever.</p>
+        </div>
+        <div class="pricing-grid">
+          <div class="p-card">
+            <div class="p-name">Standard Lifetime</div>
+            <div class="p-price">$14.90 <small>USD · one-time</small></div>
+            <div class="p-sub">Perfect for teams, small businesses &amp; HR organizers.</div>
+            <ul class="p-list">
+              <li>Complete Single-File Offline HTML5 Software</li>
+              <li>Royal Gold &amp; Cyber Neon Dual Stage Themes</li>
+              <li>Custom Event Title, Logo, Prizes &amp; Local MP3</li>
+              <li>Excel Copy-Paste &amp; CSV Import (2,000+ Attendees)</li>
+              <li>Power-Loss Auto-Recovery &amp; 1-Click CSV Export</li>
+              <li>Quick-Start User Manual &amp; Sample CSV Roster</li>
+            </ul>
+            <a class="btn btn-outline" href="#contact" id="buyStandardBtn">Purchase Standard ($14.90)</a>
+          </div>
+
+          <div class="p-card featured">
+            <div class="p-badge">BEST VALUE</div>
+            <div class="p-name">Pro Commercial Pack</div>
+            <div class="p-price">$29.00 <small>USD · one-time</small></div>
+            <div class="p-sub">For agencies, event planners &amp; multi-event organizations.</div>
+            <ul class="p-list">
+              <li>Everything in Standard Lifetime License</li>
+              <li>English + Simplified Chinese Dual-Language Editions</li>
+              <li>Commercial License for Client Events</li>
+              <li>Free Minor Updates (v1.x)</li>
+              <li>Priority Email Setup Assistance (24h Response)</li>
+            </ul>
+            <a class="btn btn-primary" href="#contact" id="buyProBtn">Purchase Pro Pack ($29.00)</a>
+          </div>
+        </div>
+        <p style="text-align:center;color:var(--muted);font-size:13px;margin-top:22px;">
+          Secure checkout powered by Stripe. Instant digital download delivered immediately after payment. Backed by our <a href="refund.html" style="color:var(--gold);text-decoration:underline;">7-Day Satisfaction &amp; Technical Refund Policy</a>.
+        </p>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Frequently Asked Questions</h2>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item">
+            <h4>How is the product delivered after payment?</h4>
+            <p>Immediately upon completing checkout, you receive a direct download link for the complete ZIP archive containing the standalone HTML5 application, sample attendee CSV, and quick-start guide.</p>
+          </div>
+          <div class="faq-item">
+            <h4>Does it work on both Windows and macOS?</h4>
+            <p>Yes. Because it is a self-contained HTML5 application, simply double-click the file to open it in Chrome, Microsoft Edge, or Safari—no software installation or admin permissions required.</p>
+          </div>
+          <div class="faq-item">
+            <h4>Is our employee list uploaded to any cloud server?</h4>
+            <p>Never. All attendee names, company logos, and winner records stay 100% inside your local computer's browser memory. You can unplug your Ethernet cable and turn off Wi-Fi before starting.</p>
+          </div>
+          <div class="faq-item">
+            <h4>What is your refund policy?</h4>
+            <p>If you encounter any technical issue that prevents the software from running on a supported modern browser and our support team cannot resolve it within 48 hours, or if you have not downloaded the digital package within 7 days of purchase, we provide a full 100% refund. See our <a href="refund.html" style="color:var(--gold);text-decoration:underline;">Refund Policy</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <h2>Need Help or Custom Licensing?</h2>
+          <p>Questions before purchasing, checkout assistance, or technical support? Reach out directly—we reply within 24 hours.</p>
+          <a class="email-pill" href="mailto:luc131538@gmail.com">✉ luc131538@gmail.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026–2027 Star3D Tools. Independent Digital Micro-Tools Studio. All rights reserved.</div>
+      <div class="legal-links">
+        <a href="demo.html">Live Preview</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="refund.html">Refund Policy</a>
+        <a href="mailto:luc131538@gmail.com">Contact</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
