@@ -174,6 +174,22 @@
     .legal-links { display: flex; gap: 20px; flex-wrap: wrap; }
     .legal-links a:hover { color: var(--gold); }
 
+    .checkout-modal {
+      position: fixed; inset: 0; z-index: 60;
+      background: rgba(2, 6, 23, 0.78); backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .checkout-modal.show { display: flex; }
+    .checkout-box {
+      max-width: 460px; width: 100%; background: #111827;
+      border: 1px solid rgba(255, 217, 125, 0.45); border-radius: 20px;
+      padding: 28px 26px; text-align: center;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+    }
+    .checkout-box h3 { font-size: 20px; color: var(--gold); margin-bottom: 10px; }
+    .checkout-box p { font-size: 14px; color: var(--muted); margin-bottom: 18px; }
+    .checkout-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
     @media (max-width: 720px) {
       .nav-links { display: none; }
     }
@@ -279,7 +295,8 @@
               <li>Power-Loss Auto-Recovery &amp; 1-Click CSV Export</li>
               <li>Quick-Start User Manual &amp; Sample CSV Roster</li>
             </ul>
-            <a class="btn btn-outline" href="https://buy.stripe.com/test_6oUbJ120hfT97uT4UQ7ss00" target="_blank" rel="noopener" id="buyStandardBtn">Purchase Standard ($14.90)</a>
+            <!-- CREEM_STANDARD_CHECKOUT_URL: replace href with your live Creem payment link once approved -->
+            <a class="btn btn-outline js-checkout-trigger" href="#contact" data-plan="Standard Lifetime ($14.90 USD)" id="buyStandardBtn">Purchase Standard ($14.90)</a>
           </div>
 
           <div class="p-card featured">
@@ -294,11 +311,12 @@
               <li>Free Minor Updates (v1.x)</li>
               <li>Priority Email Setup Assistance (24h Response)</li>
             </ul>
-            <a class="btn btn-primary" href="https://buy.stripe.com/test_cNi9ATfR7bCT7uT2MI7ss01" target="_blank" rel="noopener" id="buyProBtn">Purchase Pro Pack ($29.00)</a>
+            <!-- CREEM_PRO_CHECKOUT_URL: replace href with your live Creem payment link once approved -->
+            <a class="btn btn-primary js-checkout-trigger" href="#contact" data-plan="Pro Commercial Pack ($29.00 USD)" id="buyProBtn">Purchase Pro Pack ($29.00)</a>
           </div>
         </div>
         <p style="text-align:center;color:var(--muted);font-size:13px;margin-top:22px;">
-          Secure checkout powered by Stripe. Instant digital download delivered immediately after payment. Backed by our <a href="refund.html" style="color:var(--gold);text-decoration:underline;">7-Day Satisfaction &amp; Technical Refund Policy</a>.
+          Secure checkout &amp; global tax handling powered by Creem (Merchant of Record). Instant digital download delivered immediately after payment. Backed by our <a href="refund.html" style="color:var(--gold);text-decoration:underline;">7-Day Satisfaction &amp; Technical Refund Policy</a>.
         </p>
       </div>
     </section>
@@ -352,5 +370,41 @@
       </div>
     </div>
   </footer>
+
+  <div class="checkout-modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutModalTitle">
+    <div class="checkout-box">
+      <h3 id="checkoutModalTitle">Instant Checkout Initializing</h3>
+      <p id="checkoutModalDesc">
+        Online checkout via our Merchant of Record (Creem) is currently being finalized. For immediate licensing or invoice requests, email us and we will reply within 12 hours.
+      </p>
+      <div class="checkout-actions">
+        <a class="btn btn-primary" id="checkoutMailBtn" href="mailto:luc131538@gmail.com?subject=Order%20Inquiry%20-%20Star3D%20Tools" style="padding:10px 20px;font-size:14px;">Email to Order</a>
+        <button class="btn btn-outline" type="button" id="closeCheckoutModal" style="padding:10px 20px;font-size:14px;">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const modal = document.getElementById("checkoutModal");
+      const title = document.getElementById("checkoutModalTitle");
+      const mailBtn = document.getElementById("checkoutMailBtn");
+      const closeBtn = document.getElementById("closeCheckoutModal");
+      document.querySelectorAll(".js-checkout-trigger").forEach(function (btn) {
+        btn.addEventListener("click", function (e) {
+          const href = btn.getAttribute("href") || "";
+          if (href.startsWith("http")) return;
+          e.preventDefault();
+          const plan = btn.getAttribute("data-plan") || "Star3D Tools License";
+          title.textContent = plan;
+          mailBtn.href = "mailto:luc131538@gmail.com?subject=" + encodeURIComponent("Order Inquiry: " + plan);
+          modal.classList.add("show");
+        });
+      });
+      closeBtn.addEventListener("click", function () { modal.classList.remove("show"); });
+      modal.addEventListener("click", function (e) { if (e.target === modal) modal.classList.remove("show"); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") modal.classList.remove("show"); });
+    })();
+  </script>
 </body>
 </html>
