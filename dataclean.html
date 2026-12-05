@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Star3D DataClean Pro — 100% Offline CSV &amp; Excel Cleaner, Deduplicator &amp; PII Masker</title>
+  <meta name="description" content="Fix garbled CSV encodings (GBK/UTF-8/Shift-JIS), deduplicate 50,000+ rows, split/merge columns &amp; auto-mask sensitive PII locally in one standalone HTML5 file." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://star3dtools.site/dataclean.html" />
+  <meta property="og:title" content="Star3D DataClean Pro — 100% Offline CSV &amp; Excel Cleaner &amp; PII Masker" />
+  <meta property="og:description" content="Auto-fix garbled CSV encodings, smart row deduplication, 1-click PII data masking &amp; compliance audit ZIP export. Zero cloud uploads ($14.90 lifetime)." />
+  <meta property="og:image" content="https://star3dtools.site/assets/dataclean_cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Star3D DataClean Pro — Offline CSV/Excel Cleaner &amp; PII Masker" />
+  <meta name="twitter:description" content="100% offline single-file HTML5 spreadsheet hygiene &amp; anonymization studio for Windows &amp; Mac. One-time $14.90." />
+  <meta name="twitter:image" content="https://star3dtools.site/assets/dataclean_cover.png" />
+  <style>
+    :root {
+      --bg: #070d1c;
+      --bg-card: #10192e;
+      --border: rgba(129, 140, 248, 0.28);
+      --accent: #38bdf8;
+      --teal: #2dd4bf;
+      --indigo: #818cf8;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 50% 0%, #1e1b4b 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(7, 13, 28, 0.86); backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 70px; }
+    .logo { font-size: 20px; font-weight: 900; letter-spacing: 0.4px; display: flex; align-items: center; gap: 10px; }
+    .logo span { background: linear-gradient(135deg, #fff, var(--teal)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .nav-links { display: flex; gap: 18px; font-size: 13.5px; color: var(--muted); }
+    .nav-links a:hover, .nav-links a.active { color: var(--teal); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 24px; border-radius: 999px; font-weight: 700; font-size: 15px;
+      cursor: pointer; border: none; transition: transform 0.18s ease, box-shadow 0.2s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #2dd4bf, #0d9488);
+      color: #042f2e; box-shadow: 0 10px 28px rgba(45, 212, 191, 0.32);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(45, 212, 191, 0.48); }
+    .btn-outline { background: rgba(255, 255, 255, 0.06); color: var(--text); border: 1px solid rgba(255, 255, 255, 0.16); }
+    .btn-outline:hover { background: rgba(255, 255, 255, 0.12); border-color: var(--teal); }
+
+    .hero { padding: 72px 0 52px; text-align: center; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 16px; border-radius: 999px; font-size: 13px; font-weight: 700;
+      background: rgba(45, 212, 191, 0.14); border: 1px solid rgba(45, 212, 191, 0.42); color: var(--teal);
+      margin-bottom: 20px;
+    }
+    .hero h1 { font-size: clamp(32px, 5vw, 54px); font-weight: 900; line-height: 1.12; letter-spacing: -0.8px; max-width: 880px; margin: 0 auto 18px; }
+    .hero h1 em { font-style: normal; background: linear-gradient(135deg, #38bdf8, #818cf8, #2dd4bf); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { max-width: 740px; margin: 0 auto 30px; font-size: 17px; color: var(--muted); }
+    .hero-actions { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-bottom: 40px; }
+
+    .preview-frame {
+      max-width: 960px; margin: 0 auto; border-radius: 20px; overflow: hidden;
+      border: 1px solid var(--border); box-shadow: 0 28px 70px rgba(0, 0, 0, 0.6);
+      background: #0b1220;
+    }
+    .preview-frame img { display: block; width: 100%; height: auto; }
+
+    section { padding: 64px 0; }
+    .sec-head { text-align: center; max-width: 680px; margin: 0 auto 40px; }
+    .sec-head h2 { font-size: clamp(26px, 3.6vw, 38px); font-weight: 900; margin-bottom: 10px; }
+    .sec-head p { color: var(--muted); font-size: 16px; }
+
+    .f-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    .f-card {
+      background: var(--bg-card); border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px; padding: 26px 24px;
+    }
+    .f-icon { font-size: 28px; margin-bottom: 12px; }
+    .f-card h3 { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
+    .f-card p { font-size: 14.5px; color: var(--muted); }
+
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 24px; max-width: 820px; margin: 0 auto; }
+    .p-card {
+      background: var(--bg-card); border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 22px; padding: 32px 28px; display: flex; flex-direction: column; position: relative;
+    }
+    .p-card.featured { border-color: rgba(45, 212, 191, 0.55); box-shadow: 0 20px 50px rgba(45, 212, 191, 0.18); }
+    .p-badge {
+      position: absolute; top: -13px; right: 24px; padding: 4px 12px; border-radius: 999px;
+      background: linear-gradient(135deg, #2dd4bf, #0d9488); color: #042f2e; font-size: 11px; font-weight: 800; letter-spacing: 0.6px;
+    }
+    .p-name { font-size: 20px; font-weight: 800; margin-bottom: 8px; }
+    .p-price { font-size: 40px; font-weight: 900; color: #fff; margin-bottom: 6px; }
+    .p-price small { font-size: 14px; color: var(--muted); font-weight: 600; }
+    .p-sub { font-size: 14px; color: var(--muted); margin-bottom: 22px; }
+    .p-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; flex: 1; font-size: 14px; color: #e2e8f0; }
+    .p-list li::before { content: "✓ "; color: var(--teal); font-weight: 900; }
+
+    .faq-list { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+    .faq-item { background: var(--bg-card); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; padding: 20px 24px; }
+    .faq-item h4 { font-size: 16px; font-weight: 800; margin-bottom: 6px; }
+    .faq-item p { font-size: 14px; color: var(--muted); }
+
+    footer { border-top: 1px solid rgba(255, 255, 255, 0.08); padding: 36px 0 48px; color: var(--muted); font-size: 13px; }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+    .legal-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .legal-links a:hover { color: var(--teal); }
+
+    .checkout-modal {
+      position: fixed; inset: 0; z-index: 60;
+      background: rgba(2, 6, 23, 0.78); backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .checkout-modal.show { display: flex; }
+    .checkout-box {
+      max-width: 460px; width: 100%; background: #10192e;
+      border: 1px solid rgba(45, 212, 191, 0.45); border-radius: 20px;
+      padding: 28px 26px; text-align: center;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+    }
+    .checkout-box h3 { font-size: 20px; color: var(--teal); margin-bottom: 10px; }
+    .checkout-box p { font-size: 14px; color: var(--muted); margin-bottom: 18px; }
+    .checkout-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    @media (max-width: 820px) { .nav-links { display: none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="logo" href="index.html">✦ <span>Star3D Tools</span></a>
+      <nav class="nav-links">
+        <a href="index.html">3D Lucky Draw</a>
+        <a href="officekit.html">OfficeKit 5-in-1</a>
+        <a href="invoicegen.html">InvoiceGen Pro</a>
+        <a href="qrlabel.html">QR &amp; Label</a>
+        <a href="dataclean.html" class="active">DataClean Pro</a>
+        <a href="#pricing">Pricing</a>
+      </nav>
+      <a class="btn btn-primary" href="#pricing" style="padding:9px 18px;font-size:14px;">Get DataClean ($14.90)</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="pill">🛡 100% Offline CSV &amp; Excel Hygiene Engine · Zero Cloud Uploads</div>
+        <h1>Fix Garbled CSVs, Deduplicate &amp; <em>Mask Sensitive PII</em> Locally</h1>
+        <p>
+          Never upload confidential customer orders, HR rosters, or finance sheets to shady online converters again. <b>Star3D DataClean Pro</b> auto-repairs garbled GBK/UTF-8 CSVs, deduplicates 50,000+ rows, splits/merges columns, and anonymizes phones, emails, IDs &amp; cards inside one standalone HTML5 file.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#pricing">Buy Lifetime Edition — $14.90</a>
+          <a class="btn btn-outline" href="#features">Explore Capabilities</a>
+        </div>
+        <div class="preview-frame">
+          <img src="assets/dataclean_cover.png" alt="Star3D DataClean Pro Offline CSV and Excel Cleaner & PII Masker" />
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Built for Finance, Cross-Border E-Commerce, HR &amp; Ops Teams</h2>
+          <p>Byte-level encoding auto-repair + <code>SheetJS</code> + <code>JSZip</code> compiled into one zero-install offline file.</p>
+        </div>
+        <div class="f-grid">
+          <div class="f-card">
+            <div class="f-icon">🔧</div>
+            <h3>Auto-Repair Garbled CSV Encodings</h3>
+            <p>Detects <b>UTF-8, UTF-8 BOM, GB18030/GBK, Big5, Shift-JIS &amp; UTF-16</b> automatically so ERP exports never open as mojibake again—and exports clean UTF-8 BOM CSV or native <code>.xlsx</code>.</p>
+          </div>
+          <div class="f-card">
+            <div class="f-icon">🧹</div>
+            <h3>Smart Deduplication + Audit Export</h3>
+            <p>Compare entire rows or pick exact key columns (Order ID, Phone, Email), choose Keep First or Keep Last, and export removed duplicate rows separately for finance verification.</p>
+          </div>
+          <div class="f-card">
+            <div class="f-icon">🛡</div>
+            <h3>1-Click Privacy &amp; PII Masking</h3>
+            <p>Auto-detects sensitive columns and masks <b>Phones, Emails, SSNs/National IDs, Credit/Bank Cards, IPv4 addresses &amp; Personal Names</b> in one click before sharing externally.</p>
+          </div>
+          <div class="f-card">
+            <div class="f-icon">✂️</div>
+            <h3>Column Split, Merge &amp; Hygiene</h3>
+            <p>Strip invisible zero-width characters, collapse stray spaces, drop empty rows/columns, split composite fields by delimiter, or merge multiple columns with full Undo history.</p>
+          </div>
+          <div class="f-card">
+            <div class="f-icon">⚙️</div>
+            <h3>Date, Currency &amp; RegExp Normalizer</h3>
+            <p>Standardize mixed dates into <code>YYYY-MM-DD</code>, strip currency symbols (<code>$</code>, <code>¥</code>, commas), fill blanks, filter matching rows, and run bulk regular expression replacements.</p>
+          </div>
+          <div class="f-card">
+            <div class="f-icon">📦</div>
+            <h3>1-Click Compliance Pack (.zip)</h3>
+            <p>Bundle your cleaned <code>.xlsx</code>, UTF-8 BOM <code>.csv</code>, removed duplicates sheet, and a timestamped <code>cleaning_audit_report.txt</code> in one ready-to-archive ZIP.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding-top:10px;">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Instant Quality Diagnostics Before You Touch a Single Row</h2>
+          <p>Drop any messy spreadsheet and immediately see duplicate counts, blank cells, active encoding, and highlighted sensitive PII columns.</p>
+        </div>
+        <div class="preview-frame">
+          <img src="assets/dataclean_messy.png" alt="Star3D DataClean Pro Instant Messy Dataset Detection & PII Flagging" />
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="container">
+        <div class="sec-head">
+          <h2>One-Time Lifetime License. Zero Subscriptions.</h2>
+          <p>Pay once, download immediately, and clean unlimited spreadsheets offline forever.</p>
+        </div>
+        <div class="pricing-grid">
+          <div class="p-card">
+            <div class="p-name">Standard Lifetime</div>
+            <div class="p-price">$14.90 <small>USD · one-time</small></div>
+            <div class="p-sub">For analysts, finance pros, e-commerce sellers &amp; HR managers.</div>
+            <ul class="p-list">
+              <li>Complete Single-File Offline HTML5 App (English)</li>
+              <li>Auto Encoding Repair (GBK / UTF-8 / Shift-JIS / UTF-16)</li>
+              <li>Smart Deduplication + Removed Duplicates Audit CSV</li>
+              <li>1-Click Auto PII Masking (7 Built-in Rules + Custom)</li>
+              <li>Column Split/Merge, Date/Currency Normalize &amp; RegExp</li>
+              <li>Clean XLSX, UTF-8 BOM CSV, JSON &amp; Compliance ZIP Export</li>
+            </ul>
+            <a class="btn btn-outline js-checkout-trigger" data-plan="Star3D DataClean Pro — Standard Lifetime ($14.90)" href="#checkout">Purchase Standard ($14.90)</a>
+          </div>
+
+          <div class="p-card featured">
+            <div class="p-badge">DUAL-LANG &amp; TEAM</div>
+            <div class="p-name">Pro Commercial Pack</div>
+            <div class="p-price">$29.00 <small>USD · one-time</small></div>
+            <div class="p-sub">For cross-border ops teams, finance departments &amp; agencies.</div>
+            <ul class="p-list">
+              <li>Everything in Standard Lifetime Edition</li>
+              <li>English + Simplified Chinese Dual-Language Editions</li>
+              <li>Commercial License for Team &amp; Client Data Processing</li>
+              <li>Free Minor Updates (v1.x)</li>
+              <li>Priority Email Support (24h Response)</li>
+            </ul>
+            <a class="btn btn-primary js-checkout-trigger" data-plan="Star3D DataClean Pro — Commercial Dual-Lang ($29.00)" href="#checkout">Purchase Pro Pack ($29.00)</a>
+          </div>
+        </div>
+        <p style="text-align:center;color:var(--muted);font-size:13px;margin-top:22px;">
+          Secure checkout &amp; global tax handling powered by Creem (Merchant of Record). Covered by our <a href="refund.html" style="color:var(--teal);text-decoration:underline;">7-Day Refund Policy</a>.
+        </p>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Frequently Asked Questions</h2>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item">
+            <h4>Does any customer data or spreadsheet leave my computer?</h4>
+            <p>Never. Star3D DataClean Pro is a self-contained HTML5 file with SheetJS and JSZip embedded directly inside. Zero external scripts, zero API calls—you can turn on Airplane Mode before opening it.</p>
+          </div>
+          <div class="faq-item">
+            <h4>Will the exported CSV open cleanly in Microsoft Excel without garbled characters?</h4>
+            <p>Yes. Clicking <b>Export UTF-8 BOM CSV</b> prepends the standard UTF-8 Byte Order Mark so Microsoft Excel on Windows and macOS displays Chinese, Japanese, European accents, and special symbols cleanly on double-click—or export straight to native <code>.xlsx</code>.</p>
+          </div>
+          <div class="faq-item">
+            <h4>Need help or custom enterprise rules?</h4>
+            <p>Email us anytime at <a href="mailto:luc131538@gmail.com" style="color:var(--teal);text-decoration:underline;">luc131538@gmail.com</a> — we reply within 24 hours.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026–2027 Star3D Tools. Independent Digital Micro-Tools Studio. All rights reserved.</div>
+      <div class="legal-links">
+        <a href="index.html">3D Lucky Draw</a>
+        <a href="officekit.html">OfficeKit 5-in-1</a>
+        <a href="invoicegen.html">InvoiceGen Pro</a>
+        <a href="qrlabel.html">QR &amp; Label Studio</a>
+        <a href="dataclean.html">DataClean Pro</a>
+        <a href="terms.html">Terms</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="refund.html">Refund Policy</a>
+        <a href="mailto:luc131538@gmail.com">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="checkout-modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutModalTitle">
+    <div class="checkout-box">
+      <h3 id="checkoutModalTitle">Instant Checkout Initializing</h3>
+      <p>
+        Creem instant checkout for <b>Star3D DataClean Pro</b> is being linked. For immediate licensing right now, email us and we will reply within 12 hours.
+      </p>
+      <div class="checkout-actions">
+        <a class="btn btn-primary" id="checkoutMailBtn" href="mailto:luc131538@gmail.com?subject=Order%20Inquiry%20-%20Star3D%20DataClean%20Pro" style="padding:10px 20px;font-size:14px;">Email to Order</a>
+        <button class="btn btn-outline" type="button" id="closeCheckoutModal" style="padding:10px 20px;font-size:14px;">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const modal = document.getElementById("checkoutModal");
+      const title = document.getElementById("checkoutModalTitle");
+      const mailBtn = document.getElementById("checkoutMailBtn");
+      const closeBtn = document.getElementById("closeCheckoutModal");
+      document.querySelectorAll(".js-checkout-trigger").forEach(function (btn) {
+        btn.addEventListener("click", function (e) {
+          const href = btn.getAttribute("href") || "";
+          if (href.startsWith("http")) return;
+          e.preventDefault();
+          const plan = btn.getAttribute("data-plan") || "Star3D DataClean Pro";
+          title.textContent = plan;
+          mailBtn.href = "mailto:luc131538@gmail.com?subject=" + encodeURIComponent("Order Inquiry: " + plan);
+          modal.classList.add("show");
+        });
+      });
+      closeBtn.addEventListener("click", function () { modal.classList.remove("show"); });
+      modal.addEventListener("click", function (e) { if (e.target === modal) modal.classList.remove("show"); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") modal.classList.remove("show"); });
+    })();
+  </script>
+</body>
+</html>
