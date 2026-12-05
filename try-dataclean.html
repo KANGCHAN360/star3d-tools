@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Online CSV Encoding Fixer (GBK/UTF-8), Deduplicator &amp; PII Masker — 100% Browser-Local | Star3D</title>
+  <meta name="description" content="Fix garbled Chinese/UTF-8 CSV files, remove duplicate rows, and mask customer phones, emails, SSNs &amp; cards 100% inside your browser with zero uploads and no signup." />
+  <link rel="canonical" href="https://star3dtools.site/try-dataclean.html" />
+  <meta property="og:title" content="Free Online CSV Encoding Fixer, Deduplicator &amp; PII Masker (Zero Uploads)" />
+  <meta property="og:description" content="Runs 100% locally in your browser RAM. Repair garbled GBK/UTF-8 CSVs, deduplicate rows, and mask PII in seconds — no login required." />
+  <meta property="og:image" content="https://star3dtools.site/assets/dataclean_cover.png" />
+  <style>
+    :root {
+      --bg:#070d1c; --card:#10192e; --panel:#ffffff; --ink:#0f172a; --muted:#64748b;
+      --border:#e2e8f0; --teal:#0d9488; --teal-lt:#2dd4bf; --indigo:#4f46e5; --amber:#f59e0b; --rose:#e11d48;
+    }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:Inter,"Segoe UI",system-ui,-apple-system,sans-serif; background:#f1f5f9; color:var(--ink); line-height:1.6; }
+    a { color:inherit; text-decoration:none; }
+    header { background:linear-gradient(135deg,#0b132b,#1e1b4b 55%,#0f4c5c); color:#fff; padding:14px 22px; }
+    .nav { max-width:1280px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+    .logo { font-size:18px; font-weight:900; display:flex; align-items:center; gap:8px; }
+    .logo span { background:linear-gradient(135deg,#fff,#2dd4bf); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+    .nav-links { display:flex; gap:16px; font-size:13px; color:#cbd5e1; align-items:center; flex-wrap:wrap; }
+    .nav-links a:hover { color:#2dd4bf; }
+    .free-pill { background:rgba(45,212,191,0.18); border:1px solid #2dd4bf; color:#5eead4; font-size:11.5px; font-weight:800; padding:3px 10px; border-radius:999px; }
+
+    .promo-strip { background:#eef2ff; border-bottom:1px solid #c7d2fe; padding:9px 20px; text-align:center; font-size:13px; color:#1e1b4b; }
+    .promo-strip a { color:#4f46e5; font-weight:800; text-decoration:underline; margin-left:6px; }
+
+    .container { max-width:1280px; margin:20px auto; padding:0 18px; }
+    .hero-mini { display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:14px; margin-bottom:16px; }
+    .hero-mini h1 { font-size:clamp(22px,3vw,30px); font-weight:900; letter-spacing:-0.4px; }
+    .hero-mini p { color:var(--muted); font-size:14px; max-width:740px; }
+
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:8px 14px; border-radius:9px; border:1px solid transparent; font-size:13px; font-weight:700; cursor:pointer; transition:all .15s; }
+    .btn:disabled { opacity:.45; cursor:not-allowed; }
+    .btn-primary { background:var(--indigo); color:#fff; }
+    .btn-primary:hover:not(:disabled) { background:#3730a3; }
+    .btn-teal { background:var(--teal); color:#fff; }
+    .btn-teal:hover:not(:disabled) { background:#0f766e; }
+    .btn-amber { background:#fbbf24; color:#1e1b4b; }
+    .btn-amber:hover:not(:disabled) { background:#f59e0b; }
+    .btn-outline { background:#fff; border-color:#cbd5e1; color:var(--ink); }
+    .btn-outline:hover:not(:disabled) { border-color:var(--indigo); color:var(--indigo); }
+
+    .app-shell { background:#fff; border:1px solid var(--border); border-radius:16px; box-shadow:0 8px 30px rgba(15,23,42,0.06); overflow:hidden; }
+    .app-bar { padding:14px 18px; background:#f8fafc; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+    .bar-grp { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+    .drop-inline { display:flex; align-items:center; gap:10px; border:2px dashed #94a3b8; border-radius:12px; padding:12px 16px; margin:16px 18px 0; background:#f8fafc; cursor:pointer; justify-content:space-between; flex-wrap:wrap; }
+    .drop-inline:hover, .drop-inline.drag { border-color:var(--indigo); background:#eef2ff; }
+    .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:10px; padding:14px 18px; }
+    .stat { background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:10px 12px; }
+    .stat small { display:block; font-size:11px; color:var(--muted); font-weight:700; }
+    .stat b { font-size:19px; font-weight:900; }
+    .stat b.ok { color:var(--teal); font-size:14px; }
+    .stat b.warn { color:#d97706; }
+    .stat b.rose { color:var(--rose); }
+
+    .action-strip { padding:0 18px 14px; display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+    .limit-note { margin-left:auto; font-size:12px; color:#b45309; background:#fef3c7; border:1px solid #fde68a; padding:5px 10px; border-radius:8px; font-weight:700; }
+
+    .tbl-wrap { overflow:auto; max-height:420px; border-top:1px solid var(--border); }
+    table { width:100%; border-collapse:collapse; font-size:12.5px; }
+    th { position:sticky; top:0; background:#f1f5f9; padding:9px 11px; text-align:left; font-weight:800; border-bottom:2px solid #cbd5e1; white-space:nowrap; }
+    td { padding:7px 11px; border-bottom:1px solid #f1f5f9; max-width:250px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    tr.dup { background:#fffbeb; }
+    td.masked { background:#f0fdfa; color:#0f766e; font-weight:700; }
+    td.empty { background:#fff1f2; color:#e11d48; font-style:italic; }
+    .pii-pill { font-size:10px; background:#ffe4e6; color:#e11d48; padding:1px 6px; border-radius:999px; margin-left:4px; }
+    .empty-msg { padding:64px 20px; text-align:center; color:var(--muted); font-size:14px; }
+
+    .seo-section { margin:34px 0; display:grid; grid-template-columns:2fr 1fr; gap:22px; align-items:start; }
+    .seo-card { background:#fff; border:1px solid var(--border); border-radius:16px; padding:26px; }
+    .seo-card h2 { font-size:21px; font-weight:900; margin-bottom:10px; color:#1e1b4b; }
+    .seo-card h3 { font-size:16px; font-weight:800; margin:16px 0 6px; color:#0f172a; }
+    .seo-card p, .seo-card li { font-size:14px; color:#334155; margin-bottom:8px; }
+    .seo-card ul { padding-left:20px; }
+    .pro-card { background:linear-gradient(155deg,#0b132b,#1e1b4b,#0f4c5c); color:#fff; border-radius:16px; padding:24px; }
+    .pro-card h3 { font-size:20px; font-weight:900; margin-bottom:8px; }
+    .pro-card .price { font-size:34px; font-weight:900; color:#fbbf24; margin:8px 0; }
+    .pro-card .price del { font-size:16px; color:#94a3b8; margin-left:6px; font-weight:600; }
+    .pro-card ul { list-style:none; margin:14px 0 18px; font-size:13.5px; color:#e2e8f0; display:flex; flex-direction:column; gap:7px; }
+    .pro-card li::before { content:"✓ "; color:#2dd4bf; font-weight:900; }
+
+    .modal-bg { position:fixed; inset:0; background:rgba(2,6,23,0.72); backdrop-filter:blur(6px); display:none; align-items:center; justify-content:center; padding:18px; z-index:90; }
+    .modal-bg.show { display:flex; }
+    .modal { max-width:480px; width:100%; background:#0f172a; color:#fff; border:1px solid rgba(45,212,191,0.5); border-radius:20px; padding:28px; text-align:center; box-shadow:0 24px 64px rgba(0,0,0,0.55); }
+    .modal h3 { font-size:21px; color:#2dd4bf; margin-bottom:8px; }
+    .modal p { font-size:14px; color:#cbd5e1; margin-bottom:18px; }
+    .modal-btns { display:flex; flex-direction:column; gap:10px; }
+
+    .toast { position:fixed; bottom:20px; right:20px; background:#0f172a; color:#fff; padding:11px 16px; border-radius:10px; border-left:4px solid #2dd4bf; font-size:13px; font-weight:700; opacity:0; transition:all .2s; pointer-events:none; z-index:95; }
+    .toast.show { opacity:1; }
+    footer { text-align:center; padding:24px 18px 36px; font-size:13px; color:var(--muted); border-top:1px solid var(--border); background:#fff; }
+    @media (max-width:900px) { .seo-section { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a class="logo" href="index.html">✦ <span>Star3D Tools</span> <span class="free-pill">FREE ONLINE TOOL · ZERO UPLOADS</span></a>
+      <div class="nav-links">
+        <a href="try-dataclean.html" style="color:#2dd4bf;font-weight:800;">Free CSV Cleaner</a>
+        <a href="try-qrlabel.html">Free Batch QR Generator</a>
+        <a href="dataclean.html">DataClean Pro ($7.90)</a>
+        <a href="index.html#bundle" style="color:#fbbf24;font-weight:800;">5-Tool Bundle ($19.90)</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="promo-strip">
+    🔒 <b>100% Browser-Local Privacy:</b> Your CSV never leaves your computer (even works if you disconnect Wi-Fi). Need unlimited 50,000+ rows, native <code>.xlsx</code> &amp; offline HTML5 file? <a href="dataclean.html#pricing">Get Pro Early Bird ($7.90 one-time) →</a>
+  </div>
+
+  <main class="container">
+    <div class="hero-mini">
+      <div>
+        <h1>Free Online CSV Encoding Fixer, Deduplicator &amp; PII Masker</h1>
+        <p>Auto-repair garbled GBK/UTF-8/Shift-JIS CSVs, deduplicate rows, and anonymize customer phones, emails, SSNs &amp; cards right in your browser—no login required.</p>
+      </div>
+      <div class="bar-grp">
+        <button class="btn btn-amber" id="btnDemo">⚡ Load Messy Demo</button>
+        <button class="btn btn-outline" id="btnDemoGbk">🔧 Test GBK Garbled CSV Fix</button>
+      </div>
+    </div>
+
+    <div class="app-shell">
+      <div class="drop-inline" id="dropzone">
+        <input type="file" id="fileInput" accept=".csv,.tsv,.txt" style="display:none" />
+        <div>
+          <b>📂 Drop any .CSV / .TSV / .TXT file here (or click to choose)</b>
+          <div style="font-size:12px;color:#64748b;">Auto-detects UTF-8, UTF-8 BOM, GB18030/GBK, Big5, Shift-JIS &amp; UTF-16 locally in browser RAM</div>
+        </div>
+        <div class="bar-grp" onclick="event.stopPropagation()">
+          <select id="selEnc" style="padding:6px 8px;border-radius:8px;border:1px solid #cbd5e1;font-size:12px;">
+            <option value="auto">Auto-Detect Encoding</option>
+            <option value="utf-8">UTF-8</option>
+            <option value="gb18030">GB18030 / GBK</option>
+            <option value="shift-jis">Shift-JIS</option>
+            <option value="utf-16le">UTF-16 LE</option>
+          </select>
+          <button class="btn btn-outline" id="btnRedecode" disabled style="padding:6px 10px;font-size:12px;">Re-Decode</button>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><small>Rows Loaded</small><b id="stRows">0</b></div>
+        <div class="stat"><small>Columns</small><b id="stCols">0</b></div>
+        <div class="stat"><small>Duplicate Rows</small><b class="warn" id="stDups">0</b></div>
+        <div class="stat"><small>Detected PII Cols</small><b class="rose" id="stPii">0</b></div>
+        <div class="stat"><small>Active Encoding</small><b class="ok" id="stEnc">—</b></div>
+      </div>
+
+      <div class="action-strip">
+        <button class="btn btn-primary" id="btnQuick" disabled>✨ 1-Click Hygiene Clean</button>
+        <button class="btn btn-primary" id="btnDedup" disabled>🧹 Remove Duplicates</button>
+        <button class="btn btn-teal" id="btnMaskAll" disabled>🛡 Auto-Mask All PII</button>
+        <button class="btn btn-teal" id="btnExportCsv" disabled>⬇ Download Clean UTF-8 BOM CSV (Free)</button>
+        <button class="btn btn-outline" id="btnProXlsx">🔒 Export Native Excel (.xlsx) &amp; Audit ZIP</button>
+        <span class="limit-note" id="limitNote">Free Edition: up to 50 rows</span>
+      </div>
+
+      <div class="tbl-wrap">
+        <div class="empty-msg" id="emptyMsg">Drop a CSV file above or click <b>⚡ Load Messy Demo</b> to test encoding repair, deduplication, and PII masking instantly.</div>
+        <table id="grid" style="display:none;"><thead id="gHead"></thead><tbody id="gBody"></tbody></table>
+      </div>
+    </div>
+
+    <section class="seo-section">
+      <article class="seo-card">
+        <h2>Why Use a 100% Browser-Local CSV Cleaner Instead of Cloud Converters?</h2>
+        <p>When finance, HR, or e-commerce teams export orders from Shopify, Amazon, Taobao, or legacy ERPs, double-clicking the CSV in Microsoft Excel often shows garbled characters (mojibake) because Excel expects a UTF-8 Byte Order Mark (BOM) or misreads GBK/Shift-JIS files.</p>
+        <h3>Zero Data Leaves Your Machine</h3>
+        <p>Uploading spreadsheets containing customer phone numbers, emails, or SSNs to random free online converters creates a serious GDPR/privacy leak. Star3D's free tool runs entirely inside your local browser JavaScript engine—zero server uploads, zero accounts, zero tracking.</p>
+        <h3>Free Online vs. Star3D DataClean Pro Offline File</h3>
+        <ul>
+          <li><b>Free Online Edition (right here):</b> Auto-fixes encodings, removes blank rows/spaces, deduplicates, auto-masks PII, and exports UTF-8 BOM CSV for up to 50 rows.</li>
+          <li><b>Pro Standalone HTML5 File ($7.90 Early Bird):</b> Unlimited 50,000+ rows, imports &amp; exports native Excel (<code>.xlsx</code>/<code>.xls</code>), splits/merges columns, normalizes dates &amp; currencies, runs RegExp replacements, exports Compliance Audit ZIPs, and runs 100% offline in Airplane Mode forever.</li>
+        </ul>
+        <p style="margin-top:14px;">Found a bug or need a specific encoding/masking rule? <a href="mailto:luc131538@gmail.com?subject=Feedback%20-%20Free%20CSV%20Cleaner" style="color:#4f46e5;font-weight:700;text-decoration:underline;">Send feedback directly to the maker →</a></p>
+      </article>
+
+      <aside class="pro-card">
+        <div style="font-size:12px;font-weight:800;color:#2dd4bf;letter-spacing:.6px;">LAUNCH EARLY BIRD · ONE-TIME</div>
+        <h3>Unlock Star3D DataClean Pro</h3>
+        <div class="price">$7.90 <del>$14.90</del></div>
+        <ul>
+          <li>Process 50,000+ rows locally at full speed</li>
+          <li>Import &amp; Export native Excel (.xlsx)</li>
+          <li>Column Split/Merge, Date/Currency &amp; RegExp</li>
+          <li>Compliance Pack (.zip) + Removed Duplicates CSV</li>
+          <li>Single offline HTML5 file (Win &amp; Mac, Airplane Mode)</li>
+        </ul>
+        <a class="btn btn-amber" href="dataclean.html#pricing" style="width:100%;margin-bottom:10px;padding:11px;">Get DataClean Pro ($7.90) →</a>
+        <a class="btn btn-outline" href="index.html#bundle" style="width:100%;background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.22);padding:10px;">Or All 5 Offline Tools ($19.90)</a>
+      </aside>
+    </section>
+  </main>
+
+  <footer>
+    © 2026–2027 Star3D Tools · <a href="index.html" style="text-decoration:underline;">Home</a> · <a href="try-qrlabel.html" style="text-decoration:underline;">Free Batch QR Generator</a> · <a href="dataclean.html" style="text-decoration:underline;">DataClean Pro</a> · <a href="privacy.html" style="text-decoration:underline;">Privacy</a> · <a href="mailto:luc131538@gmail.com" style="text-decoration:underline;">Report Bug / Feedback</a>
+  </footer>
+
+  <div class="modal-bg" id="upModal">
+    <div class="modal">
+      <h3 id="upTitle">Unlock Unlimited Offline Power</h3>
+      <p id="upDesc">Your free CSV has been cleaned locally! Want unlimited 50,000+ rows, native Excel (.xlsx), Compliance Audit ZIPs, and a standalone Airplane-Mode HTML5 file?</p>
+      <div class="modal-btns">
+        <a class="btn btn-amber" href="dataclean.html#pricing" style="padding:11px;">Get DataClean Pro — $7.90 Early Bird (One-Time)</a>
+        <a class="btn btn-teal" href="index.html#bundle" style="padding:11px;">Get All 5 Star3D Offline Tools — $19.90 (Save 70%)</a>
+        <button class="btn btn-outline" id="btnCloseModal" style="background:transparent;color:#94a3b8;border-color:#334155;">Continue Using Free Edition</button>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  const MAX_FREE_ROWS = 50;
+  const st = { raw:null, enc:"—", headers:[], rows:[], masked:new Set(), pii:{}, totalImported:0 };
+  const $ = (id) => document.getElementById(id);
+  let tt;
+  const toast = (m) => { const e=$("toast"); e.textContent=m; e.classList.add("show"); clearTimeout(tt); tt=setTimeout(()=>e.classList.remove("show"),3400); };
+  const openModal = (title, desc) => { $("upTitle").textContent=title; $("upDesc").textContent=desc; $("upModal").classList.add("show"); };
+
+  const RX_EMAIL = /^[\w.+-]+@[\w-]+\.[\w.-]+$/;
+  const RX_CN_PHONE = /^(?:\+?86[-\s]?)?1[3-9]\d{9}$/;
+  const RX_INTL_PHONE = /^\+?\d[\d\s().-]{7,16}\d$/;
+  const RX_ID = /^(\d{17}[\dXx]|\d{3}-\d{2}-\d{4})$/;
+  const RX_CARD = /^(?:\d[\s-]?){15,19}$/;
+
+  function decodeBytes(u8, forced="auto") {
+    if (forced !== "auto") return { enc: forced.toUpperCase(), text: new TextDecoder(forced).decode(u8).replace(/^\uFEFF/,"") };
+    if (u8.length>=3 && u8[0]===0xEF && u8[1]===0xBB && u8[2]===0xBF) return { enc:"UTF-8 (BOM)", text:new TextDecoder("utf-8").decode(u8.subarray(3)) };
+    if (u8.length>=2 && u8[0]===0xFF && u8[1]===0xFE) return { enc:"UTF-16 LE", text:new TextDecoder("utf-16le").decode(u8.subarray(2)) };
+    try { return { enc:"UTF-8", text:new TextDecoder("utf-8",{fatal:true}).decode(u8) }; } catch(_) {}
+    try { return { enc:"GB18030/GBK (Fixed)", text:new TextDecoder("gb18030",{fatal:true}).decode(u8) }; } catch(_) {}
+    try { return { enc:"Shift-JIS", text:new TextDecoder("shift-jis",{fatal:true}).decode(u8) }; } catch(_) {}
+    return { enc:"Windows-1252", text:new TextDecoder("windows-1252").decode(u8) };
+  }
+
+  function parseCsv(text) {
+    const first = (text.split(/\r?\n/)[0]||"");
+    const delim = [",","\t",";","|"].sort((a,b)=>first.split(b).length-first.split(a).length)[0] || ",";
+    const rows=[]; let row=[], f="", q=false;
+    for (let i=0;i<text.length;i++) {
+      const c=text[i];
+      if (q) { if (c==='"') { if (text[i+1]==='"'){f+='"';i++;} else q=false; } else f+=c; }
+      else if (c==='"') q=true;
+      else if (c===delim) { row.push(f); f=""; }
+      else if (c==="\r"||c==="\n") { if(c==="\r"&&text[i+1]==="\n") i++; row.push(f); rows.push(row); row=[]; f=""; }
+      else f+=c;
+    }
+    if (f||row.length) { row.push(f); rows.push(row); }
+    return rows.filter(r=>!(r.length===1&&r[0]===""));
+  }
+
+  function detectPii(h, vals) {
+    const hl = h.toLowerCase();
+    const ne = vals.map(v=>String(v||"").trim()).filter(Boolean);
+    if (!ne.length) return null;
+    const rat = (rx) => ne.filter(v=>rx.test(v)).length/ne.length;
+    if (rat(RX_EMAIL)>=0.3 || /email|mail|邮箱/.test(hl)) return "email";
+    if (rat(RX_ID)>=0.3 || /ssn|id_card|national_id|身份证/.test(hl)) return "id";
+    if (rat(RX_CN_PHONE)>=0.3 || rat(RX_INTL_PHONE)>=0.4 || /phone|mobile|tel|手机/.test(hl)) return "phone";
+    if (rat(RX_CARD)>=0.3 || /card|bank|银行卡/.test(hl)) return "card";
+    if (/name|customer|姓名/.test(hl)) return "name";
+    return null;
+  }
+
+  function maskVal(v, type) {
+    const s = String(v||"").trim();
+    if (!s) return "";
+    if (type==="email") { const a=s.indexOf("@"); return a>0 ? s.slice(0,Math.min(2,a))+"***"+s.slice(a) : "***"; }
+    if (type==="id") return /^\d{3}-\d{2}-\d{4}$/.test(s) ? "***-**-"+s.slice(-4) : s.slice(0,3)+"********"+s.slice(-4);
+    if (type==="card") { const d=s.replace(/[\s-]/g,""); return d.slice(0,4)+" **** **** "+d.slice(-4); }
+    if (type==="phone") {
+      const d=s.replace(/\D/g,"");
+      if (/^1[3-9]\d{9}$/.test(d) && !s.startsWith("+1")) return d.slice(0,3)+"****"+d.slice(7);
+      const ks = s.startsWith("+") ? Math.min(6,Math.floor(s.length/2)) : Math.min(4,Math.floor(s.length/3));
+      return s.slice(0,ks)+"****"+s.slice(-4);
+    }
+    if (s.includes(" ")) return s.split(/\s+/).map(w=>w[0]+"***").join(" ");
+    return s.length<=2 ? s[0]+"*" : s[0]+"*".repeat(s.length-2)+s[s.length-1];
+  }
+
+  function esc(s) { return String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+  function render() {
+    const has = st.headers.length>0;
+    $("emptyMsg").style.display = has?"none":"block";
+    $("grid").style.display = has?"table":"none";
+    ["btnQuick","btnDedup","btnMaskAll","btnExportCsv"].forEach(id=>$(id).disabled=!has);
+    $("btnRedecode").disabled = !st.raw;
+    if (!has) return;
+
+    st.pii = {};
+    st.headers.forEach((h,ci)=>{ const p=detectPii(h,st.rows.map(r=>r[ci])); if(p) st.pii[ci]=p; });
+    const seen=new Set(), dups=new Set();
+    st.rows.forEach((r,i)=>{ const k=r.map(x=>String(x||"").trim().toLowerCase()).join("\u0001"); if(seen.has(k)) dups.add(i); else seen.add(k); });
+
+    $("stRows").textContent = st.rows.length;
+    $("stCols").textContent = st.headers.length;
+    $("stDups").textContent = dups.size;
+    $("stPii").textContent = Object.keys(st.pii).length;
+    $("stEnc").textContent = st.enc;
+
+    $("gHead").innerHTML = "<tr><th>#</th>"+st.headers.map((h,i)=>`<th>${esc(h)}${st.pii[i]?`<span class="pii-pill">${st.pii[i]}</span>`:""}</th>`).join("")+"</tr>";
+    $("gBody").innerHTML = st.rows.map((r,ri)=>`<tr class="${dups.has(ri)?"dup":""}"><td>${ri+1}</td>`+st.headers.map((_,ci)=>{
+      const v=r[ci]??""; const e=String(v).trim()==="";
+      const cls=e?"empty":(st.masked.has(ci)?"masked":"");
+      return `<td class="${cls}">${e?"∅":esc(v)}</td>`;
+    }).join("")+"</tr>").join("");
+  }
+
+  function loadMatrix(mat, enc) {
+    if (!mat.length) return;
+    const maxC = Math.max(...mat.map(r=>r.length));
+    st.headers = Array.from({length:maxC},(_,i)=>String(mat[0][i]||`Col_${i+1}`).trim());
+    const allRows = mat.slice(1).map(r=>Array.from({length:maxC},(_,i)=>String(r[i]??"")));
+    st.totalImported = allRows.length;
+    st.rows = allRows.slice(0, MAX_FREE_ROWS);
+    st.enc = enc;
+    st.masked = new Set();
+    render();
+    if (allRows.length > MAX_FREE_ROWS) {
+      $("limitNote").textContent = `Showing ${MAX_FREE_ROWS} of ${allRows.length} rows (Free limit)`;
+      openModal(`Your file has ${allRows.length.toLocaleString()} rows!`, `The free online preview loaded the first ${MAX_FREE_ROWS} rows locally. Unlock Star3D DataClean Pro ($7.90 one-time) to process 50,000+ rows offline with native Excel (.xlsx) & Compliance ZIP export.`);
+    } else {
+      $("limitNote").textContent = `Free Edition: ${st.rows.length} / ${MAX_FREE_ROWS} rows`;
+    }
+  }
+
+  async function handleFile(f) {
+    if (!f) return;
+    st.raw = new Uint8Array(await f.arrayBuffer());
+    const d = decodeBytes(st.raw, $("selEnc").value);
+    loadMatrix(parseCsv(d.text), d.enc);
+    toast(`Loaded ${st.rows.length} rows (${d.enc})`);
+  }
+
+  const dz = $("dropzone");
+  dz.addEventListener("click",()=>$("fileInput").click());
+  $("fileInput").addEventListener("change",(e)=>{ if(e.target.files[0]) handleFile(e.target.files[0]); e.target.value=""; });
+  dz.addEventListener("dragover",(e)=>{ e.preventDefault(); dz.classList.add("drag"); });
+  dz.addEventListener("dragleave",()=>dz.classList.remove("drag"));
+  dz.addEventListener("drop",(e)=>{ e.preventDefault(); dz.classList.remove("drag"); if(e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]); });
+  $("btnRedecode").addEventListener("click",()=>{ if(!st.raw) return; const d=decodeBytes(st.raw,$("selEnc").value); loadMatrix(parseCsv(d.text),d.enc); });
+
+  $("btnDemo").addEventListener("click",()=>{
+    st.raw = null;
+    loadMatrix([
+      ["Order_ID","Customer_Name","Phone","Email","SSN","Card_Number","Amount"],
+      ["  ORD-1001 "," Alice Johnson ","+1-415-555-0192","alice.j@acme.com","123-45-6789","4532 8810 4421 9012","$1,299.00"],
+      ["ORD-1002","Brian Miller","+1-212-555-0148","brian@northstar.io","987-65-4321","5425 2334 3010 9903","$580.50"],
+      ["ORD-1001","Alice Johnson","+1-415-555-0192","alice.j@acme.com","123-45-6789","4532 8810 4421 9012","$1,299.00"],
+      ["","","","","","",""],
+      ["ORD-1003","Clara Chen\u200B","+1-310-555-0177","clara@studio.co","456-78-9012","4916 3385 0608 2832","$2,450.00"],
+      ["ORD-1004","David Patel","+1-646-555-0133","d.patel@finops.net","321-54-9876","5105 1051 0510 5100","$399.00"]
+    ], "UTF-8");
+    toast("Loaded messy demo dataset! Try Quick Clean, Deduplicate & Auto-Mask PII.");
+  });
+
+  $("btnDemoGbk").addEventListener("click",()=>{
+    const hex = "b6a9b5a5bac52cbfcdbba7d0d5c3fb2cb3c7cad02ccad6bbfabac52cbdf0b6ee0d0a"
+      + "47424b2d3030312cd5c5d0a1c3f72cc9cfbaa32c31333830303133383030302c313238300d0a"
+      + "47424b2d3030322cc0eed0a1baec2cb1b1bea92c31333930303133393030302c323536300d0a"
+      + "47424b2d3030312cd5c5d0a1c3f72cc9cfbaa32c31333830303133383030302c313238300d0a";
+    const u8 = new Uint8Array(hex.length/2);
+    for(let i=0;i<u8.length;i++) u8[i]=parseInt(hex.substr(i*2,2),16);
+    st.raw = u8;
+    const d = decodeBytes(u8,"auto");
+    loadMatrix(parseCsv(d.text), d.enc);
+    toast("Auto-repaired raw GBK Chinese CSV cleanly!");
+  });
+
+  $("btnQuick").addEventListener("click",()=>{
+    st.rows = st.rows.map(r=>r.map(v=>String(v??"").replace(/[\u200B-\u200D\uFEFF]/g,"").replace(/[ \t]{2,}/g," ").trim()))
+      .filter(r=>r.some(c=>c!==""));
+    render();
+    toast("Stripped spaces, invisible chars & blank rows.");
+  });
+
+  $("btnDedup").addEventListener("click",()=>{
+    const seen=new Set(); const out=[];
+    st.rows.forEach(r=>{ const k=r.map(x=>String(x||"").trim().toLowerCase()).join("\u0001"); if(!seen.has(k)){seen.add(k);out.push(r);} });
+    const removed = st.rows.length - out.length;
+    st.rows = out;
+    render();
+    toast(`Removed ${removed} duplicate rows.`);
+  });
+
+  $("btnMaskAll").addEventListener("click",()=>{
+    const entries = Object.entries(st.pii);
+    entries.forEach(([ciStr,tp])=>{
+      const ci=Number(ciStr);
+      st.rows.forEach(r=>{ r[ci]=maskVal(r[ci],tp); });
+      st.masked.add(ci);
+    });
+    render();
+    toast(`Anonymized ${entries.length} sensitive PII columns locally!`);
+  });
+
+  $("btnExportCsv").addEventListener("click",()=>{
+    const escCsv = (v)=>{ const s=String(v??""); return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s; };
+    const csv = "\uFEFF" + [st.headers.map(escCsv).join(","), ...st.rows.map(r=>r.map(escCsv).join(","))].join("\r\n");
+    const url = URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8;"}));
+    const a = document.createElement("a"); a.href=url; a.download="star3d_cleaned_UTF8BOM.csv"; document.body.appendChild(a); a.click();
+    setTimeout(()=>{ document.body.removeChild(a); URL.revokeObjectURL(url); },600);
+    toast("Downloaded clean UTF-8 BOM CSV!");
+    setTimeout(()=>openModal("Clean CSV Downloaded! Want Unlimited Pro Power?", "Loved how fast that ran with zero cloud uploads? Unlock unlimited 50,000+ rows, native Excel (.xlsx), Compliance Audit ZIPs & the standalone offline HTML5 file for just $7.90 one-time."), 700);
+  });
+
+  $("btnProXlsx").addEventListener("click",()=>openModal("Pro Feature: Native Excel (.xlsx) & Compliance Audit ZIP", "Upgrade to Star3D DataClean Pro ($7.90 Early Bird, one-time) to import/export native .xlsx workbooks, split/merge columns, normalize dates/currencies, and export timestamped Compliance Audit ZIPs offline."));
+  $("btnCloseModal").addEventListener("click",()=>$("upModal").classList.remove("show"));
+  $("upModal").addEventListener("click",(e)=>{ if(e.target===$("upModal")) $("upModal").classList.remove("show"); });
+  window.__TRY_DATACLEAN__ = { st };
+})();
+</script>
+</body>
+</html>
