@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Star3D OfficeKit Pro — 5-in-1 Offline Excel, Payroll &amp; PDF Batch Toolkit</title>
   <meta name="description" content="100% offline single-file HTML5 batch toolkit: Excel multi-merger, split sheet to ZIP, HR payroll slip splitter, lossless PDF receipt 2-up/4-up imposer (A4 &amp; US Letter), and batch image watermark." />
+  <link rel="canonical" href="https://star3dtools.site/officekit.html" />
+  <link rel="icon" type="image/png" href="assets/star3d_logo_240.png" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://star3dtools.site/officekit.html" />
   <meta property="og:title" content="Star3D OfficeKit Pro — 5-in-1 Offline Excel, Payroll &amp; PDF Toolkit" />
@@ -119,7 +121,14 @@
     .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
     .legal-links { display: flex; gap: 20px; flex-wrap: wrap; }
     .legal-links a:hover { color: var(--blue); }
-    @media (max-width: 720px) { .nav-links { display: none; } }
+    .mobile-subnav {
+      display: none; overflow-x: auto; white-space: nowrap; gap: 14px;
+      padding: 8px 16px; font-size: 12.5px; color: var(--muted);
+      border-top: 1px solid rgba(255, 255, 255, 0.06); scrollbar-width: none;
+    }
+    .mobile-subnav::-webkit-scrollbar { display: none; }
+    .mobile-subnav a { flex-shrink: 0; font-weight: 700; }
+    @media (max-width: 900px) { .nav-links { display: none; } .mobile-subnav { display: flex; } }
   </style>
 </head>
 <body>
@@ -128,12 +137,22 @@
       <a class="logo" href="index.html">✦ <span>Star3D Tools</span></a>
       <nav class="nav-links">
         <a href="index.html">3D Lucky Draw</a>
-        <a href="officekit.html" class="active">OfficeKit 5-in-1</a>
-        <a href="invoicegen.html">InvoiceGen Pro</a>
-        <a href="#features">Tools</a>
+        <a href="officekit.html" class="active">OfficeKit</a>
+        <a href="invoicegen.html">InvoiceGen</a>
+        <a href="qrlabel.html">QR &amp; Label</a>
+        <a href="dataclean.html">DataClean</a>
+        <a href="pdfstudio.html">PDFStudio</a>
         <a href="#pricing">Pricing</a>
       </nav>
       <a class="btn btn-primary" href="#pricing" style="padding:9px 18px;font-size:14px;">Get OfficeKit ($14.90)</a>
+    </div>
+    <div class="mobile-subnav" aria-label="Quick product links">
+      <a href="index.html">3D Lucky Draw</a>
+      <a href="invoicegen.html">InvoiceGen</a>
+      <a href="qrlabel.html">QR Studio</a>
+      <a href="dataclean.html">DataClean</a>
+      <a href="pdfstudio.html">PDFStudio</a>
+      <a href="try-dataclean.html" style="color:#5eead4;">Free CSV Tool</a>
     </div>
   </header>
 
@@ -216,9 +235,9 @@
         </div>
         <div class="pricing-grid">
           <div class="p-card">
-            <div class="p-name">Standard Lifetime</div>
+            <div class="p-name">OfficeKit Pro — Standard</div>
             <div class="p-price">$14.90 <small>USD · one-time</small></div>
-            <div class="p-sub">For individuals, HR managers, accountants &amp; small teams.</div>
+            <div class="p-sub">Standalone English lifetime edition for HR managers, accountants &amp; small teams.</div>
             <ul class="p-list">
               <li>Complete 5-in-1 Single-File Offline HTML5 App (English)</li>
               <li>Excel Multi-Merger &amp; Split-by-Column to ZIP</li>
@@ -231,21 +250,23 @@
           </div>
 
           <div class="p-card featured">
-            <div class="p-badge">TEAM &amp; BILINGUAL</div>
-            <div class="p-name">Pro Commercial Pack</div>
-            <div class="p-price">$29.00 <small>USD · one-time</small></div>
-            <div class="p-sub">For accounting firms, agencies &amp; bilingual teams.</div>
+            <div class="p-badge">BEST VALUE · SAVE 70%</div>
+            <div class="p-name">All-Access 5-in-1 Bundle (EN+CN)</div>
+            <div class="p-price">$19.90 <small><del style="opacity:.65;margin-right:4px;">$74.50</del> USD · one-time</small></div>
+            <div class="p-sub">Only +$5 more for OfficeKit Pro (EN+CN + Commercial) plus 4 more offline tools!</div>
             <ul class="p-list">
-              <li>Everything in Standard Lifetime Edition</li>
-              <li>English + Simplified Chinese Dual-Language Editions</li>
-              <li>Commercial Team &amp; Client-Deliverable License</li>
-              <li>Free Minor Updates (v1.x)</li>
-              <li>Priority Email Support (24h Response)</li>
+              <li><b>OfficeKit 5-in-1 Pro</b> (English + Chinese + Commercial License)</li>
+              <li><b>DataClean Pro</b> (50k-Row CSV/Excel Cleaner &amp; PII Masker)</li>
+              <li><b>InvoiceGen Pro</b> (Vector PDF Invoices, Quotes &amp; Local Ledger)</li>
+              <li><b>QR &amp; Label Studio</b> (500+ Batch Static QR Tags &amp; Vector PDF)</li>
+              <li><b>3D Lucky Draw Pro</b> (Offline 3D Gala Raffle Software)</li>
+              <li>One Instant ZIP + Suite Launcher + Free v1.x Updates</li>
             </ul>
-            <a class="btn btn-primary" href="https://www.creem.io/payment/prod_4pmKH99KDFLg0Uk8qEvaWV" target="_blank" rel="noopener">Purchase Pro Pack ($29.00)</a>
+            <a class="btn btn-primary" href="https://www.creem.io/payment/prod_3ZtiXPakL9j4OfSvNrS1i7" target="_blank" rel="noopener">Get All 5 Tools Bundle ($19.90)</a>
           </div>
         </div>
         <p style="text-align:center;color:var(--muted);font-size:13px;margin-top:22px;">
+          Need an agency invoice strictly for OfficeKit Pro (EN+CN + 24h Priority Support)? <a href="https://www.creem.io/payment/prod_4pmKH99KDFLg0Uk8qEvaWV" target="_blank" rel="noopener" style="color:var(--blue);text-decoration:underline;">Standalone Pro Pack ($29.00) →</a><br/>
           Secure checkout &amp; global tax invoicing powered by Creem (Merchant of Record). Instant ZIP download after payment. Covered by our <a href="refund.html" style="color:var(--blue);text-decoration:underline;">7-Day Refund Policy</a>.
         </p>
       </div>
@@ -278,9 +299,14 @@
     <div class="container footer-inner">
       <div>© 2026–2027 Star3D Tools. Independent Digital Micro-Tools Studio. All rights reserved.</div>
       <div class="legal-links">
+        <a href="try-dataclean.html">Free CSV Cleaner</a>
+        <a href="try-qrlabel.html">Free QR Generator</a>
         <a href="index.html">3D Lucky Draw</a>
-        <a href="demo.html">Lucky Draw Demo</a>
+        <a href="officekit.html">OfficeKit 5-in-1</a>
         <a href="invoicegen.html">InvoiceGen Pro</a>
+        <a href="qrlabel.html">QR &amp; Label Studio</a>
+        <a href="dataclean.html">DataClean Pro</a>
+        <a href="pdfstudio.html">PDFStudio Offline</a>
         <a href="terms.html">Terms</a>
         <a href="privacy.html">Privacy</a>
         <a href="refund.html">Refund Policy</a>

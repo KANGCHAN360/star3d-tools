@@ -6,9 +6,16 @@
   <title>Free Online CSV Encoding Fixer (GBK/UTF-8), Deduplicator &amp; PII Masker — 100% Browser-Local | Star3D</title>
   <meta name="description" content="Fix garbled Chinese/UTF-8 CSV files, remove duplicate rows, and mask customer phones, emails, SSNs &amp; cards 100% inside your browser with zero uploads and no signup." />
   <link rel="canonical" href="https://star3dtools.site/try-dataclean.html" />
+  <link rel="icon" type="image/png" href="assets/star3d_logo_240.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://star3dtools.site/try-dataclean.html" />
   <meta property="og:title" content="Free Online CSV Encoding Fixer, Deduplicator &amp; PII Masker (Zero Uploads)" />
   <meta property="og:description" content="Runs 100% locally in your browser RAM. Repair garbled GBK/UTF-8 CSVs, deduplicate rows, and mask PII in seconds — no login required." />
   <meta property="og:image" content="https://star3dtools.site/assets/dataclean_cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Free Online CSV Encoding Fixer, Deduplicator &amp; PII Masker" />
+  <meta name="twitter:description" content="Fix garbled GBK/UTF-8 CSVs, remove duplicates, and mask PII 100% locally in your browser — zero uploads." />
+  <meta name="twitter:image" content="https://star3dtools.site/assets/dataclean_cover.png" />
   <style>
     :root {
       --bg:#070d1c; --card:#10192e; --panel:#ffffff; --ink:#0f172a; --muted:#64748b;
@@ -94,6 +101,7 @@
     .toast.show { opacity:1; }
     footer { text-align:center; padding:24px 18px 36px; font-size:13px; color:var(--muted); border-top:1px solid var(--border); background:#fff; }
     @media (max-width:900px) { .seo-section { grid-template-columns:1fr; } }
+    @media (max-width:600px) { .limit-note { margin-left:0; width:100%; text-align:center; } .drop-inline { margin:12px 12px 0; } .stats, .action-strip { padding-left:12px; padding-right:12px; } }
   </style>
 </head>
 <body>
@@ -103,8 +111,9 @@
       <div class="nav-links">
         <a href="try-dataclean.html" style="color:#2dd4bf;font-weight:800;">Free CSV Cleaner</a>
         <a href="try-qrlabel.html">Free Batch QR Generator</a>
+        <a href="demo.html">3D Draw Demo</a>
         <a href="dataclean.html">DataClean Pro ($7.90)</a>
-        <a href="index.html#bundle" style="color:#fbbf24;font-weight:800;">5-Tool Bundle ($19.90)</a>
+        <a href="index.html#bundle" style="color:#fbbf24;font-weight:800;">All 5 Tools ($19.90)</a>
       </div>
     </div>
   </header>
@@ -137,7 +146,8 @@
             <option value="auto">Auto-Detect Encoding</option>
             <option value="utf-8">UTF-8</option>
             <option value="gb18030">GB18030 / GBK</option>
-            <option value="shift-jis">Shift-JIS</option>
+            <option value="big5">Big5 (Traditional Chinese)</option>
+            <option value="shift-jis">Shift-JIS (Japanese)</option>
             <option value="utf-16le">UTF-16 LE</option>
           </select>
           <button class="btn btn-outline" id="btnRedecode" disabled style="padding:6px 10px;font-size:12px;">Re-Decode</button>
@@ -156,6 +166,7 @@
         <button class="btn btn-primary" id="btnQuick" disabled>✨ 1-Click Hygiene Clean</button>
         <button class="btn btn-primary" id="btnDedup" disabled>🧹 Remove Duplicates</button>
         <button class="btn btn-teal" id="btnMaskAll" disabled>🛡 Auto-Mask All PII</button>
+        <button class="btn btn-outline" id="btnUndo" disabled>↩ Undo</button>
         <button class="btn btn-teal" id="btnExportCsv" disabled>⬇ Download Clean UTF-8 BOM CSV (Free)</button>
         <button class="btn btn-outline" id="btnProXlsx">🔒 Export Native Excel (.xlsx) &amp; Audit ZIP</button>
         <span class="limit-note" id="limitNote">Free Edition: up to 50 rows</span>
@@ -218,8 +229,12 @@
 <script>
 (() => {
   const MAX_FREE_ROWS = 50;
-  const st = { raw:null, enc:"—", headers:[], rows:[], masked:new Set(), pii:{}, totalImported:0 };
+  const st = { raw:null, enc:"—", headers:[], rows:[], masked:new Set(), pii:{}, totalImported:0, history:[] };
   const $ = (id) => document.getElementById(id);
+  const pushHistory = () => {
+    st.history.push({ rows: st.rows.map(r => r.slice()), masked: new Set(st.masked) });
+    if (st.history.length > 15) st.history.shift();
+  };
   let tt;
   const toast = (m) => { const e=$("toast"); e.textContent=m; e.classList.add("show"); clearTimeout(tt); tt=setTimeout(()=>e.classList.remove("show"),3400); };
   const openModal = (title, desc) => { $("upTitle").textContent=title; $("upDesc").textContent=desc; $("upModal").classList.add("show"); };
@@ -292,6 +307,7 @@
     $("emptyMsg").style.display = has?"none":"block";
     $("grid").style.display = has?"table":"none";
     ["btnQuick","btnDedup","btnMaskAll","btnExportCsv"].forEach(id=>$(id).disabled=!has);
+    $("btnUndo").disabled = st.history.length === 0;
     $("btnRedecode").disabled = !st.raw;
     if (!has) return;
 
@@ -323,6 +339,7 @@
     st.rows = allRows.slice(0, MAX_FREE_ROWS);
     st.enc = enc;
     st.masked = new Set();
+    st.history = [];
     render();
     if (allRows.length > MAX_FREE_ROWS) {
       $("limitNote").textContent = `Showing ${MAX_FREE_ROWS} of ${allRows.length} rows (Free limit)`;
@@ -376,6 +393,7 @@
   });
 
   $("btnQuick").addEventListener("click",()=>{
+    pushHistory();
     st.rows = st.rows.map(r=>r.map(v=>String(v??"").replace(/[\u200B-\u200D\uFEFF]/g,"").replace(/[ \t]{2,}/g," ").trim()))
       .filter(r=>r.some(c=>c!==""));
     render();
@@ -383,6 +401,7 @@
   });
 
   $("btnDedup").addEventListener("click",()=>{
+    pushHistory();
     const seen=new Set(); const out=[];
     st.rows.forEach(r=>{ const k=r.map(x=>String(x||"").trim().toLowerCase()).join("\u0001"); if(!seen.has(k)){seen.add(k);out.push(r);} });
     const removed = st.rows.length - out.length;
@@ -392,6 +411,7 @@
   });
 
   $("btnMaskAll").addEventListener("click",()=>{
+    pushHistory();
     const entries = Object.entries(st.pii);
     entries.forEach(([ciStr,tp])=>{
       const ci=Number(ciStr);
@@ -400,6 +420,15 @@
     });
     render();
     toast(`Anonymized ${entries.length} sensitive PII columns locally!`);
+  });
+
+  $("btnUndo").addEventListener("click",()=>{
+    if (!st.history.length) return;
+    const prev = st.history.pop();
+    st.rows = prev.rows;
+    st.masked = prev.masked;
+    render();
+    toast("Reverted last change.");
   });
 
   $("btnExportCsv").addEventListener("click",()=>{

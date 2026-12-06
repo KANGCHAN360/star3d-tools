@@ -6,9 +6,16 @@
   <title>Free Online Batch Excel-to-QR Code &amp; Asset Tag PDF Sheet Generator — 100% Local | Star3D</title>
   <meta name="description" content="Paste Excel or CSV rows to batch generate permanent, never-expiring ISO static QR code asset labels on printable A4 &amp; US Letter sheets — 100% browser-local, no signup." />
   <link rel="canonical" href="https://star3dtools.site/try-qrlabel.html" />
+  <link rel="icon" type="image/png" href="assets/star3d_logo_240.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://star3dtools.site/try-qrlabel.html" />
   <meta property="og:title" content="Free Online Batch QR Code &amp; Asset Tag Print Sheet Generator" />
   <meta property="og:description" content="Turn Excel rows into scannable static QR asset stickers &amp; A4/Letter print sheets in 10 seconds — zero uploads, never expires." />
   <meta property="og:image" content="https://star3dtools.site/assets/qrlabel_cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Free Online Batch QR Code &amp; Asset Tag Print Sheet Generator" />
+  <meta name="twitter:description" content="Paste Excel rows to generate permanent static ISO QR labels right in your browser — zero signup, zero uploads." />
+  <meta name="twitter:image" content="https://star3dtools.site/assets/qrlabel_cover.png" />
   <style>
     :root { --bg:#f1f5f9; --ink:#0f172a; --muted:#64748b; --border:#e2e8f0; --green:#059669; --green-lt:#34d399; }
     * { box-sizing:border-box; margin:0; padding:0; }
@@ -47,13 +54,14 @@
       background:#fff; border:1px solid #cbd5e1; border-radius:10px; padding:18px;
       box-shadow:inset 0 0 0 1px #f1f5f9;
     }
-    .label-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+    .label-grid { display:grid; grid-template-columns:repeat(var(--cols, 3), minmax(0, 1fr)); gap:10px; }
     .label-card {
-      border:1px dashed #94a3b8; border-radius:8px; padding:10px; display:flex; align-items:center; gap:10px; background:#fff;
+      border:1px dashed #94a3b8; border-radius:8px; padding:10px; display:flex; align-items:center; gap:10px; background:#fff; min-width:0; position:relative;
     }
     .label-card.vertical { flex-direction:column; text-align:center; }
-    .label-card canvas { width:76px; height:76px; image-rendering:pixelated; flex-shrink:0; }
-    .lbl-meta { overflow:hidden; }
+    .label-card canvas { width:76px; height:76px; image-rendering:pixelated; flex-shrink:0; cursor:pointer; border-radius:4px; }
+    .label-card canvas:hover { outline:2px solid #059669; }
+    .lbl-meta { overflow:hidden; min-width:0; }
     .lbl-code { font-size:11px; font-weight:900; color:#059669; letter-spacing:0.4px; }
     .lbl-title { font-size:13px; font-weight:800; color:#0f172a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     .lbl-sub { font-size:11px; color:#64748b; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
@@ -78,7 +86,8 @@
       body, .container, .workspace, .card { background:#fff !important; margin:0 !important; padding:0 !important; border:none !important; box-shadow:none !important; display:block !important; }
       .print-sheet { border:none !important; padding:0 !important; }
     }
-    @media (max-width:960px) { .workspace, .seo-section { grid-template-columns:1fr; } .label-grid { grid-template-columns:repeat(2,1fr); } }
+    @media (max-width:960px) { .workspace, .seo-section { grid-template-columns:1fr; } .label-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+    @media (max-width:560px) { .label-grid { grid-template-columns:1fr; } .row2 { grid-template-columns:1fr; } }
   </style>
 </head>
 <body>
@@ -88,21 +97,22 @@
       <div class="nav-links">
         <a href="try-dataclean.html">Free CSV Cleaner</a>
         <a href="try-qrlabel.html" style="color:#34d399;font-weight:800;">Free Batch QR Generator</a>
-        <a href="qrlabel.html">QR Studio Pro ($7.90)</a>
-        <a href="index.html#bundle" style="color:#fbbf24;font-weight:800;">5-Tool Bundle ($19.90)</a>
+        <a href="demo.html">3D Draw Demo</a>
+        <a href="qrlabel.html">QR Studio ($14.90)</a>
+        <a href="index.html#bundle" style="color:#fbbf24;font-weight:800;">All 5 Tools ($19.90)</a>
       </div>
     </div>
   </header>
 
   <div class="promo-strip">
-    ✅ <b>Permanent Static ISO/IEC 18004 QR Codes:</b> Never expire, zero scan limits, 100% browser-local. Need 500+ tags, custom logo, vector PDF &amp; PNG ZIP without footer? <a href="qrlabel.html#pricing">Get Pro Early Bird ($7.90) →</a>
+    ✅ <b>Permanent Static ISO/IEC 18004 QR Codes:</b> Never expire, zero scan limits, 100% browser-local. Need 500+ tags, custom logo, lossless vector PDF &amp; PNG ZIP without footer? <a href="qrlabel.html#pricing">Get Offline Pro ($14.90) or All 5 Tools ($19.90) →</a>
   </div>
 
   <main class="container">
     <div class="hero-mini">
       <div>
         <h1>Free Online Batch Excel-to-QR Code &amp; Asset Tag Sheet Generator</h1>
-        <p>Paste lines from Excel or CSV (`Code, Title, Subtitle, QR Content`) to instantly generate scannable static QR labels on a printable A4/US Letter sheet.</p>
+        <p>Paste lines from Excel or CSV (<code>Code, Title, Subtitle, QR Content</code>) to instantly generate scannable static QR labels on a printable A4/US Letter sheet. Click any QR code to download its crisp PNG.</p>
       </div>
       <button class="btn btn-amber" id="btnLoadDemo">⚡ Load Demo IT Asset Tags</button>
     </div>
@@ -153,12 +163,12 @@
       <article class="card">
         <h2 style="font-size:21px;font-weight:900;margin-bottom:10px;">Permanent Static QR Asset Labels — Without Monthly Subscriptions</h2>
         <p style="font-size:14px;color:#334155;margin-bottom:10px;">Many online QR generators trick teams into "dynamic QR codes" that suddenly stop working unless you pay $15–$39/month forever. Star3D encodes your text, serial code, or URL directly into a standard <b>ISO/IEC 18004 static QR matrix</b> right inside your browser—so every printed sticker scans forever.</p>
-        <p style="font-size:14px;color:#334155;">Need to print 200+ warehouse stickers, embed your company logo, set exact mm margins for Avery sheets, or export individual named PNG files in a ZIP offline? Upgrade to the standalone Pro HTML5 file for a one-time $7.90 Early Bird fee. <a href="mailto:luc131538@gmail.com?subject=Feedback%20-%20Free%20QR%20Generator" style="color:#059669;font-weight:700;text-decoration:underline;">Send feedback or feature requests →</a></p>
+        <p style="font-size:14px;color:#334155;">Need to print 200+ warehouse stickers, embed your company logo, set exact mm margins for Avery sheets, or export individual named PNG files in a ZIP offline? Upgrade to the standalone offline HTML5 file for a one-time $14.90 fee — or grab all 5 Star3D offline tools (EN+CN + Commercial License) for just $19.90. <a href="mailto:luc131538@gmail.com?subject=Feedback%20-%20Free%20QR%20Generator" style="color:#059669;font-weight:700;text-decoration:underline;">Send feedback or feature requests →</a></p>
       </article>
       <aside class="pro-card">
-        <div style="font-size:12px;font-weight:800;color:#34d399;">LAUNCH EARLY BIRD · ONE-TIME</div>
-        <h3 style="font-size:20px;font-weight:900;margin-top:4px;">Star3D QR &amp; Label Pro</h3>
-        <div class="price">$7.90 <del>$14.90</del></div>
+        <div style="font-size:12px;font-weight:800;color:#34d399;">ONE-TIME LIFETIME LICENSE · ZERO SUBSCRIPTIONS</div>
+        <h3 style="font-size:20px;font-weight:900;margin-top:4px;">Star3D QR &amp; Label Studio</h3>
+        <div class="price">$14.90 <small style="font-size:13px;color:#94a3b8;font-weight:600;">USD · one-time</small></div>
         <ul>
           <li>500+ Tags &amp; Auto Serial Number Generator</li>
           <li>4 Pro Templates, Custom Logo &amp; 5 Color Themes</li>
@@ -166,23 +176,23 @@
           <li>Batch Individual Named PNGs to ZIP</li>
           <li>100% Offline Single HTML5 File (Win &amp; Mac)</li>
         </ul>
-        <a class="btn btn-amber" href="qrlabel.html#pricing" style="width:100%;margin-bottom:10px;">Get QR Studio Pro ($7.90) →</a>
-        <a class="btn btn-outline" href="https://www.creem.io/payment/prod_3ZtiXPakL9j4OfSvNrS1i7" target="_blank" rel="noopener" style="width:100%;background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.22);">Or All 5 Offline Tools ($19.90)</a>
+        <a class="btn btn-amber" href="https://www.creem.io/payment/prod_7Bh19pW8zeAdccBk0npbYb" target="_blank" rel="noopener" style="width:100%;margin-bottom:10px;">Get QR Studio Standard ($14.90) →</a>
+        <a class="btn btn-outline" href="https://www.creem.io/payment/prod_3ZtiXPakL9j4OfSvNrS1i7" target="_blank" rel="noopener" style="width:100%;background:rgba(255,255,255,0.1);color:#fff;border-color:#fbbf24;">★ Best Value: All 5 Tools EN+CN ($19.90)</a>
       </aside>
     </section>
   </main>
 
   <footer>
-    © 2026–2027 Star3D Tools · <a href="index.html" style="text-decoration:underline;">Home</a> · <a href="try-dataclean.html" style="text-decoration:underline;">Free CSV Cleaner</a> · <a href="qrlabel.html" style="text-decoration:underline;">QR Studio Pro</a> · <a href="mailto:luc131538@gmail.com" style="text-decoration:underline;">Report Bug / Feedback</a>
+    © 2026–2027 Star3D Tools · <a href="index.html" style="text-decoration:underline;">Home</a> · <a href="try-dataclean.html" style="text-decoration:underline;">Free CSV Cleaner</a> · <a href="demo.html" style="text-decoration:underline;">3D Draw Demo</a> · <a href="qrlabel.html" style="text-decoration:underline;">QR Studio</a> · <a href="pdfstudio.html" style="text-decoration:underline;">PDFStudio</a> · <a href="privacy.html" style="text-decoration:underline;">Privacy</a> · <a href="mailto:luc131538@gmail.com" style="text-decoration:underline;">Report Bug / Feedback</a>
   </footer>
 
   <div class="modal-bg" id="upModal">
     <div class="modal">
       <h3 id="upTitle">Unlock 500+ Labels &amp; Vector PDF Pro</h3>
-      <p id="upDesc">The free online tool supports up to 12 labels per sheet. Unlock unlimited tags, custom company logo, zero footer, multi-page vector PDF &amp; batch PNG ZIP for just $7.90 one-time.</p>
+      <p id="upDesc">The free online tool supports up to 12 labels per sheet. Unlock unlimited tags, custom company logo, zero footer, multi-page vector PDF &amp; batch PNG ZIP for a one-time $14.90 — or get all 5 Star3D tools for $19.90.</p>
       <div style="display:flex;flex-direction:column;gap:10px;">
-        <a class="btn btn-amber" href="qrlabel.html#pricing">Get QR &amp; Label Studio Pro — $7.90 (One-Time)</a>
-        <a class="btn btn-green" href="https://www.creem.io/payment/prod_3ZtiXPakL9j4OfSvNrS1i7" target="_blank" rel="noopener">Get All 5 Star3D Offline Tools — $19.90 (Save 70%)</a>
+        <a class="btn btn-amber" href="https://www.creem.io/payment/prod_3ZtiXPakL9j4OfSvNrS1i7" target="_blank" rel="noopener">★ Best Value: All 5 Offline Tools EN+CN — $19.90 (Save 70%)</a>
+        <a class="btn btn-green" href="https://www.creem.io/payment/prod_7Bh19pW8zeAdccBk0npbYb" target="_blank" rel="noopener">Get QR &amp; Label Studio Standalone — $14.90 (One-Time)</a>
         <button class="btn btn-outline" id="btnCloseModal" style="background:transparent;color:#94a3b8;border-color:#334155;">Keep Using Free Edition</button>
       </div>
     </div>
@@ -524,10 +534,11 @@ const MiniQR = (function () {
   ].join("\n");
 
   function drawQrToCanvas(canvas, text) {
-    const mat = MiniQR.encode(text || "STAR3D", "M");
-    const n = mat.length;
-    const quiet = 2;
-    const scale = Math.max(2, Math.floor(152 / (n + quiet * 2)));
+    const qr = MiniQR.encode(text || "STAR3D", "M");
+    const n = qr.size;
+    const mat = qr.modules;
+    const quiet = 4;
+    const scale = Math.max(4, Math.floor(240 / (n + quiet * 2)));
     const size = (n + quiet * 2) * scale;
     canvas.width = size;
     canvas.height = size;
@@ -548,7 +559,7 @@ const MiniQR = (function () {
     const cols = Number($("selCols").value) || 3;
     const style = $("selStyle").value;
     const grid = $("labelGrid");
-    grid.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+    grid.style.setProperty("--cols", cols);
     grid.innerHTML = "";
 
     limited.forEach((line, idx) => {
@@ -561,7 +572,14 @@ const MiniQR = (function () {
       const card = document.createElement("div");
       card.className = "label-card" + (style === "vertical" ? " vertical" : "");
       const cv = document.createElement("canvas");
+      cv.title = `Click to download ${code}.png`;
       drawQrToCanvas(cv, payload);
+      cv.addEventListener("click", () => {
+        const a = document.createElement("a");
+        a.href = cv.toDataURL("image/png");
+        a.download = `${code.replace(/[^a-zA-Z0-9_-]/g, "_")}_QR.png`;
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      });
       const meta = document.createElement("div");
       meta.className = "lbl-meta";
       meta.innerHTML = `<div class="lbl-code"></div><div class="lbl-title"></div><div class="lbl-sub"></div>`;
@@ -575,7 +593,7 @@ const MiniQR = (function () {
 
     $("sheetStatus").textContent = `Rendered ${limited.length} scannable static QR labels` + (lines.length > MAX_FREE ? ` (Free limit: ${MAX_FREE} of ${lines.length})` : "");
     if (lines.length > MAX_FREE) {
-      openModal(`You pasted ${lines.length} rows!`, `The free online edition renders up to ${MAX_FREE} labels per sheet. Unlock Star3D QR & Label Studio Pro ($7.90 one-time) for 500+ tags, custom logo, zero footer, vector multi-page PDF & batch PNG ZIP.`);
+      openModal(`You pasted ${lines.length} rows!`, `The free online edition renders up to ${MAX_FREE} labels per sheet. Unlock Star3D QR & Label Studio ($14.90 one-time) or grab all 5 offline tools ($19.90) for 500+ tags, custom logo, zero footer, vector multi-page PDF & batch PNG ZIP.`);
     }
   }
 
@@ -584,7 +602,7 @@ const MiniQR = (function () {
   $("selStyle").addEventListener("change", renderSheet);
   $("selCols").addEventListener("change", renderSheet);
   $("btnPrintPdf").addEventListener("click", () => window.print());
-  $("btnProZip").addEventListener("click", () => openModal("Pro Feature: Batch PNG ZIP & 500-Tag Vector PDF", "Upgrade to Star3D QR & Label Studio Pro ($7.90 Early Bird) for custom company logos, multi-page lossless vector PDFs (zero footer), and batch individual named PNGs packed into a ZIP."));
+  $("btnProZip").addEventListener("click", () => openModal("Pro Feature: Batch PNG ZIP & 500-Tag Vector PDF", "Upgrade to Star3D QR & Label Studio ($14.90 standalone) or grab the All-Access 5-in-1 Bundle ($19.90) for custom company logos, multi-page lossless vector PDFs (zero footer), and batch individual named PNGs packed into a ZIP."));
   $("btnCloseModal").addEventListener("click", () => $("upModal").classList.remove("show"));
   $("upModal").addEventListener("click", (e) => { if (e.target === $("upModal")) $("upModal").classList.remove("show"); });
 

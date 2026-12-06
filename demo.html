@@ -3,161 +3,807 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Interactive Live Preview — Star3D Offline Event Lucky Draw</title>
+  <title>Interactive 3D Live Preview — Star3D Offline Event Lucky Draw</title>
+  <meta name="description" content="Test Star3D's 100% offline 3D particle sphere lucky draw right in your browser. Paste up to 20 custom names, test duplicate-winner prevention, Void & Redraw, confetti & synthesized sound effects." />
+  <link rel="canonical" href="https://star3dtools.site/demo.html" />
+  <link rel="icon" type="image/png" href="assets/star3d_logo_240.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://star3dtools.site/demo.html" />
+  <meta property="og:title" content="Interactive 3D Lucky Draw Live Demo — Paste Your Own Names | Star3D" />
+  <meta property="og:description" content="Try our 100% offline 3D event raffle engine live: paste up to 20 custom names, test fair no-repeat drawing, Void & Redraw, confetti & audio." />
+  <meta property="og:image" content="https://star3dtools.site/assets/en_gold.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Interactive 3D Lucky Draw Live Demo — Star3D Tools" />
+  <meta name="twitter:description" content="Paste up to 20 names and test the 100% offline 3D particle sphere raffle engine live in your browser." />
+  <meta name="twitter:image" content="https://star3dtools.site/assets/en_gold.png" />
   <style>
-    :root { --gold: #ffd97d; --cyan: #5ee7ff; }
+    :root {
+      --gold: #ffd97d;
+      --gold-deep: #d98e22;
+      --cyan: #5ee7ff;
+      --glass: rgba(34, 6, 10, 0.72);
+      --glass-border: rgba(255, 217, 125, 0.34);
+    }
+    body.cyber {
+      --glass: rgba(6, 18, 44, 0.76);
+      --glass-border: rgba(94, 231, 255, 0.36);
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
     html, body {
       width: 100%; height: 100%; overflow: hidden;
-      font-family: "Inter", "Segoe UI", system-ui, sans-serif; color: #fff8e7;
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: #fff8e7;
       background: radial-gradient(circle at 50% 35%, #5c060e 0%, #2b0307 52%, #140103 100%);
       transition: background 0.5s ease;
     }
-    body.cyber { background: radial-gradient(circle at 50% 35%, #0a1c42 0%, #040b1f 52%, #020510 100%); }
+    body.cyber {
+      background: radial-gradient(circle at 50% 35%, #0a1c42 0%, #040b1f 52%, #020510 100%);
+    }
+
+    canvas#c { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; }
+    canvas#fx { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 35; pointer-events: none; }
+
+    /* Top demo banner */
     .demo-banner {
       position: fixed; top: 0; left: 0; right: 0; z-index: 40;
-      background: rgba(15, 23, 42, 0.92); border-bottom: 1px solid rgba(255, 217, 125, 0.4);
-      padding: 10px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      font-size: 13px; color: #e2e8f0; flex-wrap: wrap;
+      background: rgba(10, 15, 30, 0.9); backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 217, 125, 0.35);
+      padding: 8px 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      font-size: 13px; color: #e2e8f0;
     }
-    .demo-banner b { color: var(--gold); }
-    .demo-actions { display: flex; gap: 10px; align-items: center; }
+    body.cyber .demo-banner { border-bottom-color: rgba(94, 231, 255, 0.35); }
+    .banner-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .banner-copy { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .banner-copy b { color: var(--gold); }
+    body.cyber .banner-copy b { color: var(--cyan); }
+    .demo-actions { display: flex; gap: 8px; align-items: center; flex-shrink: 0; }
+
     .d-btn {
-      padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 700;
-      cursor: pointer; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.08); color: #fff; text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+      cursor: pointer; border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08); color: #fff; text-decoration: none;
+      white-space: nowrap; transition: all 0.16s ease;
     }
-    .d-btn.cta { background: linear-gradient(135deg, #ffe299, #f59e0b); color: #3a1000; border: none; }
-    canvas { position: fixed; inset: 0; width: 100%; height: 100%; }
+    .d-btn:hover { border-color: var(--gold); color: var(--gold); }
+    body.cyber .d-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+    .d-btn.cta {
+      background: linear-gradient(135deg, #ffe299, #f59e0b);
+      color: #3a1000; border: none;
+    }
+    .d-btn.cta:hover { color: #3a1000; transform: translateY(-1px); filter: brightness(1.06); }
+    .d-btn.danger {
+      background: rgba(239, 68, 68, 0.2); border-color: rgba(248, 113, 113, 0.55); color: #fecaca;
+    }
+    .d-btn.danger:hover { background: rgba(239, 68, 68, 0.38); color: #fff; border-color: #f87171; }
+
+    /* Stage title */
     .stage-title {
-      position: fixed; top: 68px; left: 50%; transform: translateX(-50%); z-index: 10; text-align: center; pointer-events: none;
+      position: fixed; top: 62px; left: 50%; transform: translateX(-50%); z-index: 10;
+      text-align: center; pointer-events: none; width: min(92vw, 760px); padding: 0 12px;
     }
     .stage-title h1 {
-      font-size: clamp(22px, 3vw, 40px); font-weight: 900; letter-spacing: 2px;
-      background: linear-gradient(180deg, #fff, var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      font-size: clamp(20px, 3vw, 38px); font-weight: 900; letter-spacing: 1.8px; line-height: 1.15;
+      background: linear-gradient(180deg, #fff, var(--gold));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.45));
     }
-    body.cyber .stage-title h1 { background: linear-gradient(180deg, #fff, var(--cyan)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .stage-title p { font-size: 13px; color: rgba(255, 255, 255, 0.72); letter-spacing: 3px; margin-top: 4px; }
+    body.cyber .stage-title h1 {
+      background: linear-gradient(180deg, #fff, var(--cyan));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .stage-meta {
+      margin-top: 6px; display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center;
+      font-size: 12px; color: rgba(255, 255, 255, 0.78); letter-spacing: 1.4px;
+    }
+    .pool-pill {
+      display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 999px;
+      background: var(--glass); border: 1px solid var(--glass-border); letter-spacing: 0.4px; font-weight: 700;
+    }
+    .pool-pill b { color: var(--gold); }
+    body.cyber .pool-pill b { color: var(--cyan); }
+
+    /* Winners sidebar (desktop) */
+    .winners-panel {
+      position: fixed; right: 20px; top: 52%; transform: translateY(-50%);
+      width: 248px; max-height: 58vh; z-index: 15;
+      background: var(--glass); border: 1px solid var(--glass-border); border-radius: 18px;
+      padding: 14px; backdrop-filter: blur(12px);
+      display: flex; flex-direction: column; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.42);
+    }
+    .wp-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding-bottom: 9px; margin-bottom: 9px; border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .wp-head h3 { font-size: 13.5px; font-weight: 800; color: var(--gold); }
+    body.cyber .wp-head h3 { color: var(--cyan); }
+    .wp-list {
+      overflow-y: auto; display: flex; flex-direction: column; gap: 7px; flex: 1; min-height: 76px;
+    }
+    .wp-empty { font-size: 12px; color: rgba(255, 255, 255, 0.65); text-align: center; padding: 18px 6px; line-height: 1.5; }
+    .wp-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 7px 9px; border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.09);
+      font-size: 12.5px;
+    }
+    .wp-info { min-width: 0; }
+    .wp-name { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .wp-dept { font-size: 11px; color: rgba(255, 255, 255, 0.68); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .wp-void {
+      border: none; background: rgba(239, 68, 68, 0.22); color: #fca5a5; font-size: 11px; font-weight: 700;
+      padding: 3px 7px; border-radius: 6px; cursor: pointer; flex-shrink: 0;
+    }
+    .wp-void:hover { background: rgba(239, 68, 68, 0.48); color: #fff; }
+    .wp-foot {
+      margin-top: 10px; padding-top: 9px; border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex; gap: 6px; justify-content: space-between;
+    }
+
+    /* Bottom controls */
     .dock {
-      position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%); z-index: 15; display: flex; gap: 12px;
+      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); z-index: 15;
+      display: flex; align-items: center; gap: 10px; flex-wrap: nowrap;
     }
     .cta-big {
-      padding: 15px 40px; border-radius: 999px; border: none; font-size: 18px; font-weight: 900; letter-spacing: 2px; cursor: pointer;
+      min-width: 224px; padding: 14px 34px; border-radius: 999px; border: none;
+      font-size: 17px; font-weight: 900; letter-spacing: 1.8px; cursor: pointer;
       background: linear-gradient(135deg, #ffe299, #f5b642, #d98218); color: #451000;
-      box-shadow: 0 12px 32px rgba(255, 196, 77, 0.45);
+      box-shadow: 0 12px 32px rgba(255, 196, 77, 0.45); transition: transform 0.16s ease, opacity 0.2s ease;
+      white-space: nowrap;
     }
-    .cta-big.running { background: linear-gradient(135deg, #ff6b6b, #ff3b30); color: #fff; }
+    .cta-big:hover:not(:disabled) { transform: translateY(-2px); }
+    .cta-big.running { background: linear-gradient(135deg, #ff6b6b, #ff3b30); color: #fff; box-shadow: 0 12px 32px rgba(255, 59, 48, 0.45); }
+    .cta-big.locking { background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff; cursor: wait; }
+    .dock-pill {
+      padding: 12px 15px; border-radius: 999px; font-size: 13px; font-weight: 700;
+      background: var(--glass); border: 1px solid var(--glass-border); color: #fff; cursor: pointer;
+      backdrop-filter: blur(10px); white-space: nowrap;
+    }
+    .dock-pill:hover { border-color: var(--gold); color: var(--gold); }
+    .mobile-winners-btn { display: none; }
+
+    /* Modals */
     .modal {
-      position: fixed; inset: 0; z-index: 30; background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(8px);
-      display: none; align-items: center; justify-content: center; padding: 20px;
+      position: fixed; inset: 0; z-index: 50; background: rgba(0, 0, 0, 0.74); backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center; padding: 18px;
     }
     .modal.show { display: flex; }
     .modal-box {
-      background: rgba(30, 8, 12, 0.92); border: 2px solid var(--gold); border-radius: 22px; padding: 32px 36px; text-align: center; max-width: 480px; width: 100%;
+      background: rgba(30, 8, 12, 0.96); border: 2px solid var(--gold); border-radius: 22px;
+      padding: 28px 26px; text-align: center; max-width: 490px; width: 100%;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
     }
-    body.cyber .modal-box { background: rgba(7, 20, 48, 0.94); border-color: var(--cyan); }
-    .winner-name { font-size: 34px; font-weight: 900; color: var(--gold); margin: 14px 0 6px; }
+    body.cyber .modal-box { background: rgba(7, 20, 48, 0.96); border-color: var(--cyan); }
+    .winner-name { font-size: clamp(28px, 6vw, 38px); font-weight: 900; color: var(--gold); margin: 12px 0 6px; word-break: break-word; }
     body.cyber .winner-name { color: var(--cyan); }
+    .winner-meta { font-size: 14px; opacity: 0.85; margin-bottom: 10px; }
+    .fair-note {
+      display: inline-block; font-size: 12px; padding: 4px 11px; border-radius: 999px;
+      background: rgba(52, 211, 153, 0.14); border: 1px solid rgba(52, 211, 153, 0.35);
+      color: #6ee7b7; margin-bottom: 20px;
+    }
+    .modal-actions { display: flex; gap: 9px; justify-content: center; flex-wrap: wrap; }
+
+    /* Custom roster & mobile winners drawer modal */
+    .roster-box { text-align: left; max-width: 520px; }
+    .roster-box h3 { font-size: 19px; font-weight: 900; color: var(--gold); margin-bottom: 6px; }
+    body.cyber .roster-box h3 { color: var(--cyan); }
+    .roster-box p { font-size: 13px; color: #cbd5e1; margin-bottom: 12px; line-height: 1.5; }
+    .roster-box textarea {
+      width: 100%; min-height: 180px; border-radius: 12px; padding: 11px 12px;
+      background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff; font-size: 13.5px; font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+      resize: vertical; outline: none; user-select: text; line-height: 1.55;
+    }
+    .roster-box textarea:focus { border-color: var(--gold); }
+    .roster-status { font-size: 12px; color: #93c5fd; margin: 8px 0 14px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+
+    .toast {
+      position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%) translateY(8px); z-index: 60;
+      padding: 8px 16px; border-radius: 999px; background: rgba(15, 23, 42, 0.94);
+      border: 1px solid var(--gold); color: var(--gold); font-size: 13px; font-weight: 700;
+      opacity: 0; pointer-events: none; transition: all 0.22s ease; white-space: nowrap; max-width: 92vw; overflow: hidden; text-overflow: ellipsis;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Mobile & tablet responsiveness */
+    @media (max-width: 960px) {
+      .winners-panel { display: none; }
+      .mobile-winners-btn { display: inline-flex; }
+    }
+    @media (max-width: 720px) {
+      .demo-banner {
+        padding: 7px 10px; gap: 6px; flex-wrap: nowrap;
+      }
+      .banner-left { flex-shrink: 0; }
+      .banner-copy { display: none; }
+      .demo-actions { flex: 1; justify-content: flex-end; gap: 6px; }
+      .d-btn { padding: 6px 9px; font-size: 11.5px; }
+      .d-btn .hide-sm { display: none; }
+      .stage-title h1 { font-size: 20px; letter-spacing: 1px; }
+      .stage-meta { font-size: 11px; gap: 6px; }
+      .stage-hint { display: none; }
+      .dock { bottom: 16px; width: calc(100% - 24px); justify-content: center; gap: 8px; }
+      .cta-big { min-width: 0; flex: 1; max-width: 230px; padding: 13px 18px; font-size: 15px; letter-spacing: 1.2px; }
+      .dock-pill { padding: 12px 12px; font-size: 12px; }
+    }
   </style>
 </head>
 <body>
-  <div class="demo-banner">
-    <div>✦ <b>Interactive Preview Mode</b> (20 Demo Attendees) — Full Pro Edition unlocks Custom Branding, 2,000+ Excel Import, Power-Loss Recovery &amp; CSV Export.</div>
+  <div class="demo-banner" id="demoBanner">
+    <div class="banner-left">
+      <a class="d-btn" href="index.html">← <span class="hide-sm">Overview</span></a>
+      <div class="banner-copy">✦ <b>Interactive Preview</b> — Paste up to 20 names, test fair no-repeat draw, Void &amp; Redraw, confetti &amp; audio.</div>
+    </div>
     <div class="demo-actions">
-      <button class="d-btn" id="themeBtn">🎨 Switch Theme</button>
-      <a class="d-btn" href="index.html">← Back to Overview</a>
-      <a class="d-btn cta" href="index.html#pricing">Get Full Offline Version ($14.90)</a>
+      <button class="d-btn" id="rosterBtn" title="Paste up to 20 custom names">👥 <span class="hide-sm">Paste </span>Names</button>
+      <button class="d-btn" id="themeBtn" title="Switch Royal Gold / Cyber Neon">🎨<span class="hide-sm"> Theme</span></button>
+      <button class="d-btn" id="soundBtn" title="Toggle synthesized sound effects">🔊</button>
+      <a class="d-btn cta" href="index.html#pricing">Get Pro <span class="hide-sm">($14.90)</span></a>
     </div>
   </div>
 
-  <div class="stage-title">
+  <div class="stage-title" id="stageTitle">
     <h1>2027 ANNUAL GALA · LIVE PREVIEW</h1>
-    <p>PRESS SPACE OR CLICK BELOW TO TEST 3D ENGINE</p>
+    <div class="stage-meta">
+      <span class="pool-pill">Remaining Pool: <b id="poolRemain">20</b> / <span id="poolTotal">20</span></span>
+      <span class="pool-pill">Winners: <b id="winCountTop">0</b></span>
+      <span class="stage-hint">PRESS SPACE OR CLICK BELOW · 1.6s ANTI-MISCLICK GUARD</span>
+    </div>
   </div>
 
   <canvas id="c"></canvas>
+  <canvas id="fx"></canvas>
+
+  <!-- Desktop winners ledger -->
+  <aside class="winners-panel" aria-label="Demo winners list">
+    <div class="wp-head">
+      <h3>🏆 Winners (<span id="winCountSide">0</span>)</h3>
+      <button class="d-btn" id="resetPoolSide" style="padding:3px 9px;font-size:11px;">♻ Reset</button>
+    </div>
+    <div class="wp-list" id="winnersListSide"></div>
+    <div class="wp-foot">
+      <span style="font-size:11px;color:rgba(255,255,255,0.68);">Past winners auto-excluded</span>
+    </div>
+  </aside>
 
   <div class="dock">
+    <button class="dock-pill mobile-winners-btn" id="openMobileWinners">🏆 <span id="winCountMob">0</span></button>
     <button class="cta-big" id="drawBtn">START DEMO DRAW</button>
+    <button class="dock-pill" id="resetPoolDock" title="Reset demo pool">♻</button>
   </div>
 
-  <div class="modal" id="modal">
+  <!-- Winner reveal modal -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="winName">
     <div class="modal-box">
-      <div style="font-size:13px;letter-spacing:2px;opacity:.85;">🎉 DEMO WINNER REVEALED</div>
+      <div style="font-size:12.5px;letter-spacing:2px;opacity:.85;">🎉 FAIR CRYPTO-RANDOM WINNER</div>
       <div class="winner-name" id="winName">Alex Morgan</div>
-      <div style="font-size:14px;opacity:.8;margin-bottom:22px;" id="winDept">Engineering</div>
-      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
-        <button class="d-btn" id="closeModal" style="padding:10px 20px;">Try Again</button>
-        <a class="d-btn cta" href="index.html#pricing" style="padding:10px 20px;">Unlock Full Edition</a>
+      <div class="winner-meta" id="winDept">Engineering</div>
+      <div class="fair-note" id="fairNote">✓ Removed from remaining pool (No Duplicate Wins)</div>
+      <div class="modal-actions">
+        <button class="d-btn danger" id="voidRedrawBtn" style="padding:10px 16px;">✕ Void &amp; Redraw</button>
+        <button class="d-btn" id="closeModal" style="padding:10px 18px;">Continue Drawing</button>
+        <a class="d-btn cta" href="index.html#pricing" style="padding:10px 18px;">Unlock Full Edition</a>
       </div>
     </div>
   </div>
 
+  <!-- Custom roster modal (up to 20 names) -->
+  <div class="modal" id="rosterModal" role="dialog" aria-modal="true" aria-labelledby="rosterTitle">
+    <div class="modal-box roster-box">
+      <h3 id="rosterTitle">👥 Paste Your Own Attendee Names (Up to 20 Free)</h3>
+      <p>Test how your team looks on the 3D sphere! Paste one person per line — plain names or Excel <code>Name, Department</code> / Tab-separated columns. Full Pro supports 2,000+ attendees &amp; CSV import.</p>
+      <textarea id="rosterInput" placeholder="Alex Morgan, Engineering&#10;Emma Carter, Product&#10;Liam Bennett, Marketing"></textarea>
+      <div class="roster-status">
+        <span id="rosterPreviewCount">20 attendees ready</span>
+        <span style="color:#fbbf24;">Demo cap: 20 names (Pro: 2,000+)</span>
+      </div>
+      <div class="modal-actions" style="justify-content:flex-end;">
+        <button class="d-btn" id="restoreDefaultBtn">Load Sample 20</button>
+        <button class="d-btn" id="closeRosterBtn">Cancel</button>
+        <button class="d-btn cta" id="applyRosterBtn" style="padding:9px 18px;">Apply to 3D Sphere</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile winners modal -->
+  <div class="modal" id="mobileWinnersModal" role="dialog" aria-modal="true" aria-labelledby="mobWinTitle">
+    <div class="modal-box roster-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 id="mobWinTitle" style="margin:0;">🏆 Winners &amp; Void Controls</h3>
+        <button class="d-btn" id="closeMobWinBtn">✕</button>
+      </div>
+      <div class="wp-list" id="winnersListMob" style="max-height:46vh;margin-bottom:14px;"></div>
+      <div class="modal-actions" style="justify-content:space-between;">
+        <button class="d-btn danger" id="resetPoolMob">♻ Reset Demo Pool</button>
+        <a class="d-btn cta" href="index.html#pricing" style="padding:9px 16px;">Unlock Full Pro</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
   <script>
     (() => {
-      const demo = [
-        ["Alex Morgan","Engineering"],["Emma Carter","Product"],["Liam Bennett","Marketing"],["Olivia Brooks","Finance"],
-        ["Noah Hayes","Design"],["Sophia Parker","Operations"],["Ethan Reed","Sales"],["Mia Foster","HR"],
-        ["Lucas Rivera","Engineering"],["Ava Cooper","Product"],["Mason Ward","Marketing"],["Chloe Turner","Design"],
-        ["Daniel Ross","Finance"],["Grace Collins","Operations"],["Henry Bailey","Engineering"],["Ella Price","Sales"],
-        ["Owen Gray","Product"],["Zoe James","HR"],["Leo Watson","Engineering"],["Hannah Kelly","Marketing"]
+      const MAX_DEMO_NAMES = 20;
+      const MIN_SPIN_MS = 1600;
+      const MODAL_GUARD_MS = 450;
+
+      const DEFAULT_ROSTER = [
+        ["Alex Morgan", "Engineering"], ["Emma Carter", "Product"], ["Liam Bennett", "Marketing"], ["Olivia Brooks", "Finance"],
+        ["Noah Hayes", "Design"], ["Sophia Parker", "Operations"], ["Ethan Reed", "Sales"], ["Mia Foster", "HR"],
+        ["Lucas Rivera", "Engineering"], ["Ava Cooper", "Product"], ["Mason Ward", "Marketing"], ["Chloe Turner", "Design"],
+        ["Daniel Ross", "Finance"], ["Grace Collins", "Operations"], ["Henry Bailey", "Engineering"], ["Ella Price", "Sales"],
+        ["Owen Gray", "Product"], ["Zoe James", "HR"], ["Leo Watson", "Engineering"], ["Hannah Kelly", "Marketing"]
       ];
-      const canvas = document.getElementById("c"), ctx = canvas.getContext("2d");
-      let W, H, dpr, cyber = false, rolling = false, rotY = 0, speed = 0.005, target = 0.005, t = 0;
-      const nodes = [];
-      const ga = Math.PI * (3 - Math.sqrt(5));
-      for (let i = 0; i < 40; i++) {
-        const y = 1 - (i / 39) * 2, r = Math.sqrt(Math.max(0, 1 - y * y)), th = ga * i, p = demo[i % demo.length];
-        nodes.push({ bx: Math.cos(th)*r, by: y, bz: Math.sin(th)*r, name: p[0], dept: p[1] });
-      }
-      function resize() {
-        W = innerWidth; H = innerHeight; dpr = Math.min(devicePixelRatio || 1, 2);
-        canvas.width = W * dpr; canvas.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      }
-      addEventListener("resize", resize); resize();
 
-      function loop() {
-        t++; ctx.clearRect(0, 0, W, H);
-        speed += (target - speed) * 0.06; rotY += speed;
-        const cx = W/2, cy = H/2 + 20, R = Math.min(W*0.26, H*0.32, 270);
-        const cy1 = Math.cos(rotY), sy1 = Math.sin(rotY), rx = 0.16 + Math.sin(t*0.008)*0.1, cx1 = Math.cos(rx), sx1 = Math.sin(rx);
-        const proj = nodes.map(n => {
-          const x0 = n.bx*R, y0 = n.by*R, z0 = n.bz*R;
-          const x1 = x0*cy1 - z0*sy1, z1 = x0*sy1 + z0*cy1;
-          const y2 = y0*cx1 - z1*sx1, z2 = y0*sx1 + z1*cx1;
-          const sc = 760 / (760 - z2);
-          return { x: cx + x1*sc, y: cy + y2*sc, z: z2, sc, name: n.name, dept: n.dept };
-        }).sort((a, b) => a.z - b.z);
-        proj.forEach(p => {
-          const dr = (p.z + R) / (2 * R), w = 122*p.sc, h = 44*p.sc;
-          ctx.save(); ctx.globalAlpha = Math.max(0.18, 0.18 + dr*0.85);
-          ctx.fillStyle = cyber ? "rgba(14,52,115,0.88)" : "rgba(142,18,28,0.88)";
-          ctx.strokeStyle = cyber ? "#5ee7ff" : "#ffd97d"; ctx.lineWidth = 1.2*p.sc;
-          ctx.beginPath(); ctx.roundRect(p.x-w/2, p.y-h/2, w, h, 8*p.sc); ctx.fill(); ctx.stroke();
-          ctx.fillStyle = "#fff"; ctx.font = `700 ${Math.max(10, Math.round(13*p.sc))}px Inter,sans-serif`;
-          ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(p.name, p.x, p.y - 5*p.sc);
-          ctx.fillStyle = cyber ? "#a5f3fc" : "#fde68a"; ctx.font = `${Math.max(8, Math.round(9.5*p.sc))}px Inter,sans-serif`;
-          ctx.fillText(p.dept, p.x, p.y + 10*p.sc); ctx.restore();
+      let roster = DEFAULT_ROSTER.map((p, i) => ({ id: "d_" + (i + 1), name: p[0], dept: p[1] }));
+      let winners = [];
+      let voidedIds = new Set();
+      let lastWinner = null;
+
+      let cyber = false;
+      let soundOn = true;
+      let rolling = false;
+      let rollStartedAt = 0;
+      let modalOpenedAt = 0;
+      let lockTimer = null;
+      let tickTimer = null;
+      let audioCtx = null;
+
+      const $ = id => document.getElementById(id);
+      const canvas = $("c"), ctx = canvas.getContext("2d");
+      const fxCanvas = $("fx"), fxCtx = fxCanvas.getContext("2d");
+      let W = innerWidth, H = innerHeight, dpr = Math.min(devicePixelRatio || 1, 2);
+      let rotY = 0, speed = 0.005, target = 0.005, t = 0;
+      let nodes = [], confetti = [];
+
+      const esc = s => String(s || "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+      let toastTimer = null;
+      function showToast(msg) {
+        $("toast").textContent = msg;
+        $("toast").classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => $("toast").classList.remove("show"), 2600);
+      }
+
+      // Unbiased cryptographic random integer in [0, max)
+      function secureRandomInt(max) {
+        if (max <= 1) return 0;
+        if (window.crypto && window.crypto.getRandomValues) {
+          const limit = Math.floor(0x100000000 / max) * max;
+          const arr = new Uint32Array(1);
+          do { window.crypto.getRandomValues(arr); } while (arr[0] >= limit);
+          return arr[0] % max;
+        }
+        return Math.floor(Math.random() * max);
+      }
+
+      // Built-in synthesized Web Audio (100% offline, zero external files)
+      function ensureAudio() {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
+        }
+        if (audioCtx && audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+      }
+      function playTick() {
+        if (!soundOn) return;
+        ensureAudio();
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(500 + Math.random() * 260, now);
+        gain.gain.setValueAtTime(0.055, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(now); osc.stop(now + 0.06);
+      }
+      function playFanfare() {
+        if (!soundOn) return;
+        ensureAudio();
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime;
+        [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator(), gain = audioCtx.createGain(), st = now + idx * 0.085;
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, st);
+          gain.gain.setValueAtTime(0.001, st);
+          gain.gain.linearRampToValueAtTime(0.14, st + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, st + 0.62);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(st); osc.stop(st + 0.65);
         });
-        requestAnimationFrame(loop);
       }
-      requestAnimationFrame(loop);
 
-      const drawBtn = document.getElementById("drawBtn"), modal = document.getElementById("modal");
-      function toggle() {
-        if (modal.classList.contains("show")) { modal.classList.remove("show"); return; }
-        if (!rolling) { rolling = true; target = 0.09; drawBtn.textContent = "STOP & REVEAL"; drawBtn.classList.add("running"); }
-        else {
-          rolling = false; target = 0.005; drawBtn.textContent = "START DEMO DRAW"; drawBtn.classList.remove("running");
-          const pick = demo[Math.floor(Math.random() * demo.length)];
-          document.getElementById("winName").textContent = pick[0];
-          document.getElementById("winDept").textContent = pick[1];
-          modal.classList.add("show");
+      function launchConfetti() {
+        const colors = cyber
+          ? ["#5ee7ff", "#9b6bff", "#38bdf8", "#ffffff", "#f472b6"]
+          : ["#ffd97d", "#ff4d4f", "#ffb703", "#fff3c4", "#fb7185"];
+        for (let i = 0; i < 150; i++) {
+          const a = Math.random() * Math.PI * 2;
+          const sp = 3.5 + Math.random() * 10.5;
+          confetti.push({
+            x: W / 2 + (Math.random() - 0.5) * Math.min(220, W * 0.45),
+            y: H / 2 + (Math.random() - 0.5) * 90,
+            vx: Math.cos(a) * sp,
+            vy: Math.sin(a) * sp - 4,
+            w: 6 + Math.random() * 7,
+            h: 4 + Math.random() * 4.5,
+            rot: Math.random() * 6,
+            vrot: (Math.random() - 0.5) * 0.25,
+            color: colors[i % colors.length],
+            life: 1
+          });
         }
       }
+
+      function getRemainingPool() {
+        const wonIds = new Set(winners.map(w => w.id));
+        return roster.filter(p => !wonIds.has(p.id) && !voidedIds.has(p.id));
+      }
+
+      function rebuildNodes() {
+        const avail = getRemainingPool();
+        const src = avail.length ? avail : roster;
+        const count = Math.min(Math.max(src.length * 2, 24), 44);
+        const ga = Math.PI * (3 - Math.sqrt(5));
+        nodes = [];
+        for (let i = 0; i < count; i++) {
+          const y = 1 - (i / (count - 1 || 1)) * 2;
+          const r = Math.sqrt(Math.max(0, 1 - y * y));
+          const th = ga * i;
+          const p = src[i % src.length];
+          nodes.push({ bx: Math.cos(th) * r, by: y, bz: Math.sin(th) * r, name: p.name, dept: p.dept });
+        }
+      }
+
+      function renderWinnersUI() {
+        const avail = getRemainingPool();
+        $("poolRemain").textContent = avail.length;
+        $("poolTotal").textContent = roster.length;
+        $("winCountTop").textContent = winners.length;
+        $("winCountSide").textContent = winners.length;
+        $("winCountMob").textContent = winners.length;
+
+        const buildList = (container) => {
+          container.innerHTML = "";
+          if (!winners.length) {
+            container.innerHTML = `<div class="wp-empty">No winners yet.<br/>Past winners are automatically excluded from future draws.</div>`;
+            return;
+          }
+          winners.slice().reverse().forEach((w, idx) => {
+            const row = document.createElement("div");
+            row.className = "wp-row";
+            row.innerHTML = `
+              <div class="wp-info">
+                <div class="wp-name">#${winners.length - idx} ${esc(w.name)}</div>
+                <div class="wp-dept">${esc(w.dept || "Attendee")}</div>
+              </div>
+              <button class="wp-void" title="Void this winner">Void</button>
+            `;
+            row.querySelector(".wp-void").onclick = () => voidWinner(w.id, false);
+            container.appendChild(row);
+          });
+        };
+        buildList($("winnersListSide"));
+        buildList($("winnersListMob"));
+      }
+
+      function syncLayoutOffsets() {
+        const bannerH = $("demoBanner").getBoundingClientRect().height;
+        $("stageTitle").style.top = (Math.ceil(bannerH) + 12) + "px";
+      }
+
+      function resize() {
+        W = innerWidth; H = innerHeight; dpr = Math.min(devicePixelRatio || 1, 2);
+        [canvas, fxCanvas].forEach(cv => {
+          cv.width = W * dpr; cv.height = H * dpr;
+          cv.style.width = W + "px"; cv.style.height = H + "px";
+        });
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        syncLayoutOffsets();
+      }
+      addEventListener("resize", resize);
+
+      function drawRR(c, x, y, w, h, r) {
+        if (c.roundRect) { c.beginPath(); c.roundRect(x, y, w, h, r); return; }
+        c.beginPath(); c.moveTo(x + r, y); c.lineTo(x + w - r, y); c.quadraticCurveTo(x + w, y, x + w, y + r);
+        c.lineTo(x + w, y + h - r); c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        c.lineTo(x + r, y + h); c.quadraticCurveTo(x, y + h, x, y + h - r); c.lineTo(x, y + r);
+        c.quadraticCurveTo(x, y, x + r, y); c.closePath();
+      }
+
+      function loop() {
+        t++;
+        ctx.clearRect(0, 0, W, H);
+        speed += (target - speed) * 0.06;
+        rotY += speed;
+
+        const isNarrow = W < 540;
+        const bannerH = $("demoBanner").getBoundingClientRect().height;
+        const cx = W / 2;
+        const cy = isNarrow ? (H / 2 + bannerH * 0.35 + 8) : (H / 2 + 22);
+        const R = isNarrow
+          ? Math.min(W * 0.38, H * 0.24, 175)
+          : Math.min(W * 0.25, H * 0.31, 265);
+        const cardScale = isNarrow ? 0.78 : 1;
+
+        const cy1 = Math.cos(rotY), sy1 = Math.sin(rotY);
+        const rx = 0.16 + Math.sin(t * 0.008) * 0.1, cx1 = Math.cos(rx), sx1 = Math.sin(rx);
+
+        const proj = nodes.map(n => {
+          const x0 = n.bx * R, y0 = n.by * R, z0 = n.bz * R;
+          const x1 = x0 * cy1 - z0 * sy1, z1 = x0 * sy1 + z0 * cy1;
+          const y2 = y0 * cx1 - z1 * sx1, z2 = y0 * sx1 + z1 * cx1;
+          const sc = 760 / (760 - z2);
+          return { x: cx + x1 * sc, y: cy + y2 * sc, z: z2, sc, name: n.name, dept: n.dept };
+        }).sort((a, b) => a.z - b.z);
+
+        proj.forEach(p => {
+          const dr = (p.z + R) / (2 * R);
+          const s = p.sc * cardScale;
+          const w = 122 * s, h = 44 * s;
+          ctx.save();
+          ctx.globalAlpha = Math.max(0.18, Math.min(1, 0.18 + dr * 0.85));
+          ctx.fillStyle = cyber ? "rgba(14,52,115,0.88)" : "rgba(142,18,28,0.88)";
+          ctx.strokeStyle = cyber ? "#5ee7ff" : "#ffd97d";
+          ctx.lineWidth = Math.max(0.8, 1.2 * s);
+          drawRR(ctx, p.x - w / 2, p.y - h / 2, w, h, 8 * s);
+          ctx.fill(); ctx.stroke();
+
+          const labelName = p.name.length > 14 ? p.name.slice(0, 14) + "…" : p.name;
+          ctx.fillStyle = "#fff";
+          ctx.font = `700 ${Math.max(9.5, Math.round(13 * s))}px Inter,sans-serif`;
+          ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          ctx.fillText(labelName, p.x, p.y - (p.dept ? 5 * s : 0));
+          if (p.dept) {
+            const labelDept = p.dept.length > 16 ? p.dept.slice(0, 16) + "…" : p.dept;
+            ctx.fillStyle = cyber ? "#a5f3fc" : "#fde68a";
+            ctx.font = `${Math.max(8, Math.round(9.5 * s))}px Inter,sans-serif`;
+            ctx.fillText(labelDept, p.x, p.y + 10 * s);
+          }
+          ctx.restore();
+        });
+
+        fxCtx.clearRect(0, 0, W, H);
+        if (confetti.length) {
+          confetti = confetti.filter(c => c.life > 0.02);
+          confetti.forEach(c => {
+            c.x += c.vx; c.y += c.vy; c.vy += 0.22; c.vx *= 0.99; c.rot += c.vrot; c.life -= 0.011;
+            fxCtx.save();
+            fxCtx.globalAlpha = Math.max(0, c.life);
+            fxCtx.translate(c.x, c.y);
+            fxCtx.rotate(c.rot);
+            fxCtx.fillStyle = c.color;
+            fxCtx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+            fxCtx.restore();
+          });
+        }
+        requestAnimationFrame(loop);
+      }
+
+      const drawBtn = $("drawBtn"), modal = $("modal");
+
+      function startSpin() {
+        const avail = getRemainingPool();
+        if (!avail.length) {
+          showToast("All demo attendees have won! Click ♻ Reset to draw again.");
+          return false;
+        }
+        rolling = true;
+        rollStartedAt = performance.now();
+        target = 0.092;
+        drawBtn.textContent = "SPINNING...";
+        drawBtn.classList.remove("running");
+        drawBtn.classList.add("locking");
+        clearInterval(tickTimer);
+        tickTimer = setInterval(playTick, 85);
+
+        clearTimeout(lockTimer);
+        lockTimer = setTimeout(() => {
+          if (rolling) {
+            drawBtn.classList.remove("locking");
+            drawBtn.classList.add("running");
+            drawBtn.textContent = "STOP & REVEAL";
+          }
+        }, MIN_SPIN_MS);
+        return true;
+      }
+
+      function stopAndReveal() {
+        const elapsed = performance.now() - rollStartedAt;
+        if (elapsed < MIN_SPIN_MS) {
+          const left = ((MIN_SPIN_MS - elapsed) / 1000).toFixed(1);
+          showToast(`Spin guard active (${left}s) — prevents stage clicker misclicks`);
+          return;
+        }
+        rolling = false;
+        clearTimeout(lockTimer);
+        clearInterval(tickTimer);
+        target = 0.005;
+        drawBtn.textContent = "START DEMO DRAW";
+        drawBtn.classList.remove("running", "locking");
+
+        const avail = getRemainingPool();
+        if (!avail.length) {
+          showToast("Pool is empty — click ♻ Reset to start over.");
+          return;
+        }
+        const pick = avail[secureRandomInt(avail.length)];
+        winners.push(pick);
+        lastWinner = pick;
+        rebuildNodes();
+        renderWinnersUI();
+        playFanfare();
+        launchConfetti();
+
+        $("winName").textContent = pick.name;
+        $("winDept").textContent = pick.dept || "Demo Attendee";
+        const leftCount = getRemainingPool().length;
+        $("fairNote").textContent = `✓ Removed from pool · ${leftCount} remaining (${winners.length} drawn)`;
+        modalOpenedAt = performance.now();
+        modal.classList.add("show");
+      }
+
+      function toggle() {
+        if ($("rosterModal").classList.contains("show") || $("mobileWinnersModal").classList.contains("show")) return;
+        if (modal.classList.contains("show")) {
+          if (performance.now() - modalOpenedAt < MODAL_GUARD_MS) return;
+          modal.classList.remove("show");
+          return;
+        }
+        if (!rolling) startSpin();
+        else stopAndReveal();
+      }
+
+      function voidWinner(id, triggerRedraw) {
+        const idx = winners.findIndex(w => w.id === id);
+        if (idx === -1) return;
+        const [removed] = winners.splice(idx, 1);
+        voidedIds.add(removed.id);
+        if (lastWinner && lastWinner.id === id) lastWinner = null;
+        rebuildNodes();
+        renderWinnersUI();
+        modal.classList.remove("show");
+        if (triggerRedraw) {
+          const avail = getRemainingPool();
+          if (avail.length) {
+            showToast(`Voided ${removed.name} (absent) — redrawing now!`);
+            startSpin();
+          } else {
+            showToast(`Voided ${removed.name}. Pool is now empty — click ♻ Reset.`);
+          }
+        } else {
+          showToast(`Voided ${removed.name} (excluded from re-winning).`);
+        }
+      }
+
+      function resetPool() {
+        if (rolling) return;
+        winners = [];
+        voidedIds = new Set();
+        lastWinner = null;
+        modal.classList.remove("show");
+        rebuildNodes();
+        renderWinnersUI();
+        showToast(`Demo pool reset (${roster.length} attendees ready).`);
+      }
+
+      function parseCustomRoster(text) {
+        const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+        const parsed = [];
+        lines.forEach((line, idx) => {
+          if (idx === 0 && /^(name|attendee|姓名)/i.test(line)) return;
+          const pts = line.split(/[\t,]+|\s{2,}/).map(s => s.trim()).filter(Boolean);
+          if (pts.length) {
+            parsed.push({ id: "c_" + (parsed.length + 1), name: pts[0], dept: pts.slice(1).join(" · ") });
+          }
+        });
+        return parsed;
+      }
+
+      function updateRosterCount() {
+        const all = parseCustomRoster($("rosterInput").value);
+        const capped = Math.min(all.length, MAX_DEMO_NAMES);
+        $("rosterPreviewCount").textContent = all.length > MAX_DEMO_NAMES
+          ? `${all.length} pasted — first ${MAX_DEMO_NAMES} will load in Demo`
+          : `${capped} attendee${capped === 1 ? "" : "s"} ready`;
+      }
+
+      function openRosterModal() {
+        if (rolling) return;
+        $("rosterInput").value = roster.map(p => p.dept ? `${p.name}, ${p.dept}` : p.name).join("\n");
+        updateRosterCount();
+        $("rosterModal").classList.add("show");
+      }
+
+      // Wire events
       drawBtn.onclick = toggle;
-      document.getElementById("closeModal").onclick = () => modal.classList.remove("show");
-      document.getElementById("themeBtn").onclick = () => { cyber = !cyber; document.body.classList.toggle("cyber", cyber); };
-      addEventListener("keydown", e => { if (e.code === "Space") { e.preventDefault(); toggle(); } });
+      $("closeModal").onclick = () => modal.classList.remove("show");
+      modal.onclick = e => { if (e.target === modal) modal.classList.remove("show"); };
+      $("voidRedrawBtn").onclick = () => { if (lastWinner) voidWinner(lastWinner.id, true); };
+
+      $("resetPoolSide").onclick = resetPool;
+      $("resetPoolDock").onclick = resetPool;
+      $("resetPoolMob").onclick = () => { resetPool(); $("mobileWinnersModal").classList.remove("show"); };
+
+      $("openMobileWinners").onclick = () => $("mobileWinnersModal").classList.add("show");
+      $("closeMobWinBtn").onclick = () => $("mobileWinnersModal").classList.remove("show");
+      $("mobileWinnersModal").onclick = e => { if (e.target === $("mobileWinnersModal")) $("mobileWinnersModal").classList.remove("show"); };
+
+      $("rosterBtn").onclick = openRosterModal;
+      $("closeRosterBtn").onclick = () => $("rosterModal").classList.remove("show");
+      $("rosterModal").onclick = e => { if (e.target === $("rosterModal")) $("rosterModal").classList.remove("show"); };
+      $("rosterInput").oninput = updateRosterCount;
+      $("restoreDefaultBtn").onclick = () => {
+        $("rosterInput").value = DEFAULT_ROSTER.map(p => `${p[0]}, ${p[1]}`).join("\n");
+        updateRosterCount();
+      };
+      $("applyRosterBtn").onclick = () => {
+        const parsed = parseCustomRoster($("rosterInput").value);
+        if (!parsed.length) { showToast("Please enter at least 1 attendee name."); return; }
+        const trimmed = parsed.length > MAX_DEMO_NAMES;
+        roster = parsed.slice(0, MAX_DEMO_NAMES);
+        winners = [];
+        voidedIds = new Set();
+        lastWinner = null;
+        rebuildNodes();
+        renderWinnersUI();
+        $("rosterModal").classList.remove("show");
+        showToast(trimmed
+          ? `Loaded first ${MAX_DEMO_NAMES} of ${parsed.length} names (unlock Pro for 2,000+).`
+          : `Loaded ${roster.length} custom names onto the 3D sphere!`);
+      };
+
+      $("themeBtn").onclick = () => {
+        cyber = !cyber;
+        document.body.classList.toggle("cyber", cyber);
+        showToast(cyber ? "Switched to Cyber Neon theme" : "Switched to Royal Gold theme");
+      };
+      $("soundBtn").onclick = () => {
+        soundOn = !soundOn;
+        $("soundBtn").textContent = soundOn ? "🔊" : "🔇";
+        showToast(soundOn ? "Synthesized sound effects ON" : "Sound muted");
+      };
+
+      addEventListener("keydown", e => {
+        const tag = (e.target.tagName || "").toLowerCase();
+        if (tag === "textarea" || tag === "input") {
+          if (e.key === "Escape") $("rosterModal").classList.remove("show");
+          return;
+        }
+        if (e.code === "Space") {
+          e.preventDefault();
+          if (e.repeat) return;
+          toggle();
+        } else if (e.key === "Escape") {
+          modal.classList.remove("show");
+          $("rosterModal").classList.remove("show");
+          $("mobileWinnersModal").classList.remove("show");
+        }
+      });
+
+      // Expose state for E2E verification
+      window.__STAR3D_DEMO__ = {
+        getState: () => ({
+          rosterCount: roster.length,
+          remainingCount: getRemainingPool().length,
+          winners: winners.map(w => w.name),
+          voidedCount: voidedIds.size,
+          rolling,
+          cyber,
+          soundOn
+        })
+      };
+
+      rebuildNodes();
+      renderWinnersUI();
+      resize();
+      requestAnimationFrame(loop);
     })();
   </script>
 </body>

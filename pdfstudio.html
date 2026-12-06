@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Star3D PDFStudio Offline — Merge, Split, Rotate, Watermark &amp; Extract PDFs Locally</title>
   <meta name="description" content="100% offline, single-file HTML5 PDF workspace to merge, split to ZIP, rotate pages, stamp anti-leak diagonal watermarks &amp; extract embedded images locally." />
+  <link rel="canonical" href="https://star3dtools.site/pdfstudio.html" />
+  <link rel="icon" type="image/png" href="assets/star3d_logo_240.png" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://star3dtools.site/pdfstudio.html" />
   <meta property="og:title" content="Star3D PDFStudio Offline — 100% Offline PDF Merge, Split, Watermark &amp; Extractor" />
@@ -119,22 +121,14 @@
     .legal-links { display: flex; gap: 16px; flex-wrap: wrap; }
     .legal-links a:hover { color: var(--accent); }
 
-    .checkout-modal {
-      position: fixed; inset: 0; z-index: 60;
-      background: rgba(2, 6, 23, 0.78); backdrop-filter: blur(8px);
-      display: none; align-items: center; justify-content: center; padding: 20px;
+    .mobile-subnav {
+      display: none; overflow-x: auto; white-space: nowrap; gap: 14px;
+      padding: 8px 16px; font-size: 12.5px; color: var(--muted);
+      border-top: 1px solid rgba(255, 255, 255, 0.06); scrollbar-width: none;
     }
-    .checkout-modal.show { display: flex; }
-    .checkout-box {
-      max-width: 460px; width: 100%; background: #10182b;
-      border: 1px solid rgba(251, 113, 133, 0.45); border-radius: 20px;
-      padding: 28px 26px; text-align: center;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
-    }
-    .checkout-box h3 { font-size: 20px; color: #fda4af; margin-bottom: 10px; }
-    .checkout-box p { font-size: 14px; color: var(--muted); margin-bottom: 18px; }
-    .checkout-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
-    @media (max-width: 900px) { .nav-links { display: none; } }
+    .mobile-subnav::-webkit-scrollbar { display: none; }
+    .mobile-subnav a { flex-shrink: 0; font-weight: 700; }
+    @media (max-width: 900px) { .nav-links { display: none; } .mobile-subnav { display: flex; } }
   </style>
 </head>
 <body>
@@ -143,14 +137,22 @@
       <a class="logo" href="index.html">✦ <span>Star3D Tools</span></a>
       <nav class="nav-links">
         <a href="index.html">3D Lucky Draw</a>
-        <a href="officekit.html">OfficeKit 5-in-1</a>
-        <a href="invoicegen.html">InvoiceGen Pro</a>
+        <a href="officekit.html">OfficeKit</a>
+        <a href="invoicegen.html">InvoiceGen</a>
         <a href="qrlabel.html">QR &amp; Label</a>
-        <a href="dataclean.html">DataClean Pro</a>
+        <a href="dataclean.html">DataClean</a>
         <a href="pdfstudio.html" class="active">PDFStudio</a>
         <a href="#pricing">Pricing</a>
       </nav>
       <a class="btn btn-primary" href="#pricing" style="padding:9px 18px;font-size:14px;">Get PDFStudio ($14.90)</a>
+    </div>
+    <div class="mobile-subnav" aria-label="Quick product links">
+      <a href="index.html">3D Lucky Draw</a>
+      <a href="officekit.html">OfficeKit</a>
+      <a href="invoicegen.html">InvoiceGen</a>
+      <a href="qrlabel.html">QR Studio</a>
+      <a href="dataclean.html">DataClean</a>
+      <a href="try-dataclean.html" style="color:#5eead4;">Free CSV Tool</a>
     </div>
   </header>
 
@@ -263,6 +265,7 @@
           </div>
         </div>
         <p style="text-align:center;color:var(--muted);font-size:13px;margin-top:22px;">
+          Note: PDFStudio Offline is sold separately from our <a href="index.html#bundle" style="color:#fbbf24;text-decoration:underline;font-weight:700;">$19.90 5-in-1 Toolkit Bundle</a> (which covers Lucky Draw, OfficeKit, InvoiceGen, QR Studio &amp; DataClean).<br/>
           Secure checkout &amp; global tax handling powered by Creem (Merchant of Record). Covered by our <a href="refund.html" style="color:var(--accent);text-decoration:underline;">7-Day Refund Policy</a>.
         </p>
       </div>
@@ -295,6 +298,8 @@
     <div class="container footer-inner">
       <div>© 2026–2027 Star3D Tools. Independent Digital Micro-Tools Studio. All rights reserved.</div>
       <div class="legal-links">
+        <a href="try-dataclean.html">Free CSV Cleaner</a>
+        <a href="try-qrlabel.html">Free QR Generator</a>
         <a href="index.html">3D Lucky Draw</a>
         <a href="officekit.html">OfficeKit 5-in-1</a>
         <a href="invoicegen.html">InvoiceGen Pro</a>
@@ -308,41 +313,5 @@
       </div>
     </div>
   </footer>
-
-  <div class="checkout-modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutModalTitle">
-    <div class="checkout-box">
-      <h3 id="checkoutModalTitle">Instant Checkout Initializing</h3>
-      <p>
-        Creem instant checkout for <b>Star3D PDFStudio Offline</b> is being linked. For immediate licensing right now, email us and we will reply within 12 hours.
-      </p>
-      <div class="checkout-actions">
-        <a class="btn btn-primary" id="checkoutMailBtn" href="mailto:luc131538@gmail.com?subject=Order%20Inquiry%20-%20Star3D%20PDFStudio%20Offline" style="padding:10px 20px;font-size:14px;">Email to Order</a>
-        <button class="btn btn-outline" type="button" id="closeCheckoutModal" style="padding:10px 20px;font-size:14px;">Close</button>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    (function () {
-      const modal = document.getElementById("checkoutModal");
-      const title = document.getElementById("checkoutModalTitle");
-      const mailBtn = document.getElementById("checkoutMailBtn");
-      const closeBtn = document.getElementById("closeCheckoutModal");
-      document.querySelectorAll(".js-checkout-trigger").forEach(function (btn) {
-        btn.addEventListener("click", function (e) {
-          const href = btn.getAttribute("href") || "";
-          if (href.startsWith("http")) return;
-          e.preventDefault();
-          const plan = btn.getAttribute("data-plan") || "Star3D PDFStudio Offline";
-          title.textContent = plan;
-          mailBtn.href = "mailto:luc131538@gmail.com?subject=" + encodeURIComponent("Order Inquiry: " + plan);
-          modal.classList.add("show");
-        });
-      });
-      closeBtn.addEventListener("click", function () { modal.classList.remove("show"); });
-      modal.addEventListener("click", function (e) { if (e.target === modal) modal.classList.remove("show"); });
-      document.addEventListener("keydown", function (e) { if (e.key === "Escape") modal.classList.remove("show"); });
-    })();
-  </script>
 </body>
 </html>

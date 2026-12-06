@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Star3D Tools — Offline 3D Event Lucky Draw & Productivity Micro-Tools</title>
   <meta name="description" content="100% offline, single-file HTML5 micro-tools for corporate events and office productivity. Zero installation, zero cloud uploads, one-time lifetime license." />
+  <link rel="canonical" href="https://star3dtools.site/" />
+  <link rel="icon" type="image/png" href="assets/star3d_logo_240.png" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://star3dtools.site/" />
   <meta property="og:title" content="Star3D Tools — 100% Offline 3D Event Lucky Draw Software" />
@@ -183,24 +185,16 @@
     .legal-links { display: flex; gap: 20px; flex-wrap: wrap; }
     .legal-links a:hover { color: var(--gold); }
 
-    .checkout-modal {
-      position: fixed; inset: 0; z-index: 60;
-      background: rgba(2, 6, 23, 0.78); backdrop-filter: blur(8px);
-      display: none; align-items: center; justify-content: center; padding: 20px;
+    .mobile-subnav {
+      display: none; overflow-x: auto; white-space: nowrap; gap: 14px;
+      padding: 8px 16px; font-size: 12.5px; color: var(--muted);
+      border-top: 1px solid rgba(255, 255, 255, 0.06); scrollbar-width: none;
     }
-    .checkout-modal.show { display: flex; }
-    .checkout-box {
-      max-width: 460px; width: 100%; background: #111827;
-      border: 1px solid rgba(255, 217, 125, 0.45); border-radius: 20px;
-      padding: 28px 26px; text-align: center;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
-    }
-    .checkout-box h3 { font-size: 20px; color: var(--gold); margin-bottom: 10px; }
-    .checkout-box p { font-size: 14px; color: var(--muted); margin-bottom: 18px; }
-    .checkout-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
-
-    @media (max-width: 720px) {
+    .mobile-subnav::-webkit-scrollbar { display: none; }
+    .mobile-subnav a { flex-shrink: 0; font-weight: 700; }
+    @media (max-width: 900px) {
       .nav-links { display: none; }
+      .mobile-subnav { display: flex; }
     }
   </style>
 </head>
@@ -209,16 +203,25 @@
     <div class="container nav">
       <a class="logo" href="index.html">✦ <span>Star3D Tools</span></a>
       <nav class="nav-links">
-        <a href="#features">Features</a>
-        <a href="#pricing">Pricing</a>
-        <a href="officekit.html" style="color:var(--cyan);font-weight:700;">OfficeKit 5-in-1</a>
-        <a href="invoicegen.html" style="color:#34d399;font-weight:700;">InvoiceGen Pro</a>
-        <a href="qrlabel.html" style="color:#a7f3d0;font-weight:700;">QR &amp; Label Studio</a>
-        <a href="dataclean.html" style="color:#2dd4bf;font-weight:700;">DataClean Pro</a>
+        <a href="demo.html">3D Demo</a>
+        <a href="officekit.html" style="color:var(--cyan);font-weight:700;">OfficeKit</a>
+        <a href="invoicegen.html" style="color:#34d399;font-weight:700;">InvoiceGen</a>
+        <a href="qrlabel.html" style="color:#a7f3d0;font-weight:700;">QR Studio</a>
+        <a href="dataclean.html" style="color:#2dd4bf;font-weight:700;">DataClean</a>
         <a href="pdfstudio.html" style="color:#fb7185;font-weight:700;">PDFStudio</a>
-        <a href="#faq">FAQ</a>
+        <a href="#pricing">Pricing</a>
       </nav>
       <a class="btn btn-primary" href="#pricing" style="padding:9px 18px;font-size:14px;">Get Lifetime License</a>
+    </div>
+    <div class="mobile-subnav" aria-label="Quick product links">
+      <a href="demo.html" style="color:var(--gold);">▶ 3D Demo</a>
+      <a href="try-dataclean.html" style="color:#5eead4;">Free CSV Fixer</a>
+      <a href="try-qrlabel.html" style="color:#6ee7b7;">Free QR Maker</a>
+      <a href="officekit.html" style="color:var(--cyan);">OfficeKit</a>
+      <a href="invoicegen.html" style="color:#34d399;">InvoiceGen</a>
+      <a href="qrlabel.html" style="color:#a7f3d0;">QR Studio</a>
+      <a href="dataclean.html" style="color:#2dd4bf;">DataClean</a>
+      <a href="pdfstudio.html" style="color:#fb7185;">PDFStudio</a>
     </div>
   </header>
 
@@ -309,36 +312,38 @@
         </div>
         <div class="pricing-grid">
           <div class="p-card">
-            <div class="p-name">Standard Lifetime</div>
+            <div class="p-name">3D Lucky Draw — Standard</div>
             <div class="p-price">$14.90 <small>USD · one-time</small></div>
-            <div class="p-sub">Perfect for teams, small businesses &amp; HR organizers.</div>
+            <div class="p-sub">Standalone English lifetime edition for teams, small businesses &amp; HR organizers.</div>
             <ul class="p-list">
-              <li>Complete Single-File Offline HTML5 Software</li>
+              <li>Complete Single-File Offline HTML5 Software (English)</li>
               <li>Royal Gold &amp; Cyber Neon Dual Stage Themes</li>
               <li>Custom Event Title, Logo, Prizes &amp; Local MP3</li>
-              <li>Excel Copy-Paste &amp; CSV Import (2,000+ Attendees)</li>
-              <li>Power-Loss Auto-Recovery &amp; 1-Click CSV Export</li>
+              <li>Excel Copy-Paste &amp; Auto-Encoding CSV Import (2,000+ Attendees)</li>
+              <li>Power-Loss Auto-Recovery, Void &amp; Redraw, 1-Click CSV Export</li>
               <li>Quick-Start User Manual &amp; Sample CSV Roster</li>
             </ul>
-            <a class="btn btn-outline" href="https://www.creem.io/payment/prod_2uFctwLSFa4qHIPrA0ax0d" target="_blank" rel="noopener" id="buyStandardBtn">Purchase Standard ($14.90)</a>
+            <a class="btn btn-outline" href="https://www.creem.io/payment/prod_2uFctwLSFa4qHIPrA0ax0d" target="_blank" rel="noopener" id="buyStandardBtn">Purchase Lucky Draw ($14.90)</a>
           </div>
 
           <div class="p-card featured">
-            <div class="p-badge">BEST VALUE</div>
-            <div class="p-name">Pro Commercial Pack</div>
-            <div class="p-price">$29.00 <small>USD · one-time</small></div>
-            <div class="p-sub">For agencies, event planners &amp; multi-event organizations.</div>
+            <div class="p-badge">BEST VALUE · SAVE 70%</div>
+            <div class="p-name">All-Access 5-in-1 Bundle (EN+CN)</div>
+            <div class="p-price">$19.90 <small><del style="opacity:.65;margin-right:4px;">$74.50</del> USD · one-time</small></div>
+            <div class="p-sub">Only +$5 more for Lucky Draw Pro (EN+CN + Commercial) plus 4 more offline tools!</div>
             <ul class="p-list">
-              <li>Everything in Standard Lifetime License</li>
-              <li>English + Simplified Chinese Dual-Language Editions</li>
-              <li>Commercial License for Client Events</li>
-              <li>Free Minor Updates (v1.x)</li>
-              <li>Priority Email Setup Assistance (24h Response)</li>
+              <li><b>3D Lucky Draw Pro</b> (English + Chinese + Commercial License)</li>
+              <li><b>OfficeKit 5-in-1</b> (Excel Merge/Split, Payroll Slips &amp; PDF Imposer)</li>
+              <li><b>InvoiceGen Pro</b> (Vector PDF Invoices, Quotes &amp; Local Ledger)</li>
+              <li><b>QR &amp; Label Studio</b> (500+ Batch Static QR Tags &amp; Vector PDF)</li>
+              <li><b>DataClean Pro</b> (50k-Row CSV/Excel Fixer, Dedup &amp; PII Masker)</li>
+              <li>One Instant ZIP + Suite Launcher + Free v1.x Updates</li>
             </ul>
-            <a class="btn btn-primary" href="https://www.creem.io/payment/prod_6wIx3NEKYLsC5Aq4C0fOIe" target="_blank" rel="noopener" id="buyProBtn">Purchase Pro Pack ($29.00)</a>
+            <a class="btn btn-primary" href="https://www.creem.io/payment/prod_3ZtiXPakL9j4OfSvNrS1i7" target="_blank" rel="noopener" id="buyBundleBtn">Get All 5 Tools Bundle ($19.90)</a>
           </div>
         </div>
         <p style="text-align:center;color:var(--muted);font-size:13px;margin-top:22px;">
+          Need an agency invoice strictly for Lucky Draw Pro (EN+CN + 24h Priority Setup Support)? <a href="https://www.creem.io/payment/prod_6wIx3NEKYLsC5Aq4C0fOIe" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:underline;">Standalone Agency Commercial Pack ($29.00) →</a><br/>
           Secure checkout &amp; global tax handling powered by Creem (Merchant of Record). Instant digital download delivered immediately after payment. Backed by our <a href="refund.html" style="color:var(--gold);text-decoration:underline;">7-Day Satisfaction &amp; Technical Refund Policy</a>.
         </p>
       </div>
@@ -392,7 +397,7 @@
 
         <div id="bundle" style="background:linear-gradient(135deg,rgba(251,191,36,0.16),rgba(79,70,229,0.22),rgba(20,184,166,0.16));border:2px solid rgba(251,191,36,0.58);border-radius:22px;padding:30px 32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:22px;box-shadow:0 20px 60px rgba(0,0,0,0.45);">
           <div style="max-width:680px;">
-            <div style="font-size:12px;font-weight:900;color:#fbbf24;letter-spacing:0.8px;margin-bottom:6px;">★ BEST VALUE · SAVE 70% · EN + CN DUAL-LANGUAGE INCLUDED</div>
+            <div style="font-size:12px;font-weight:900;color:#fbbf24;letter-spacing:0.8px;margin-bottom:6px;">★ ALL 5 TOOLS IN ONE ZIP · SAVE 70% · EN + CN DUAL-LANGUAGE INCLUDED</div>
             <h3 style="font-size:26px;font-weight:900;margin-bottom:8px;color:#fff;">Star3D All-Access 5-in-1 Offline Toolkit Bundle — <span style="color:#fbbf24;">$19.90</span> <del style="font-size:16px;color:#94a3b8;font-weight:600;">$74.50</del></h3>
             <p style="font-size:14.5px;color:#cbd5e1;">Get <b>3D Lucky Draw Pro + OfficeKit 5-in-1 + InvoiceGen Pro + QR &amp; Label Studio + DataClean Pro</b> (both English &amp; Chinese editions + suite launcher) in one instant ZIP. Pay once, own forever with commercial rights.</p>
           </div>
@@ -464,41 +469,5 @@
       </div>
     </div>
   </footer>
-
-  <div class="checkout-modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutModalTitle">
-    <div class="checkout-box">
-      <h3 id="checkoutModalTitle">Instant Checkout Initializing</h3>
-      <p id="checkoutModalDesc">
-        Online checkout via our Merchant of Record (Creem) is currently being finalized. For immediate licensing or invoice requests, email us and we will reply within 12 hours.
-      </p>
-      <div class="checkout-actions">
-        <a class="btn btn-primary" id="checkoutMailBtn" href="mailto:luc131538@gmail.com?subject=Order%20Inquiry%20-%20Star3D%20Tools" style="padding:10px 20px;font-size:14px;">Email to Order</a>
-        <button class="btn btn-outline" type="button" id="closeCheckoutModal" style="padding:10px 20px;font-size:14px;">Close</button>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    (function () {
-      const modal = document.getElementById("checkoutModal");
-      const title = document.getElementById("checkoutModalTitle");
-      const mailBtn = document.getElementById("checkoutMailBtn");
-      const closeBtn = document.getElementById("closeCheckoutModal");
-      document.querySelectorAll(".js-checkout-trigger").forEach(function (btn) {
-        btn.addEventListener("click", function (e) {
-          const href = btn.getAttribute("href") || "";
-          if (href.startsWith("http")) return;
-          e.preventDefault();
-          const plan = btn.getAttribute("data-plan") || "Star3D Tools License";
-          title.textContent = plan;
-          mailBtn.href = "mailto:luc131538@gmail.com?subject=" + encodeURIComponent("Order Inquiry: " + plan);
-          modal.classList.add("show");
-        });
-      });
-      closeBtn.addEventListener("click", function () { modal.classList.remove("show"); });
-      modal.addEventListener("click", function (e) { if (e.target === modal) modal.classList.remove("show"); });
-      document.addEventListener("keydown", function (e) { if (e.key === "Escape") modal.classList.remove("show"); });
-    })();
-  </script>
 </body>
 </html>
