@@ -229,18 +229,35 @@
       .dock-pill { padding: 12px 12px; font-size: 12px; }
     }
   </style>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-N8Y7PR35Z7"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-N8Y7PR35Z7');
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href*="creem.io/payment/"]') : null;
+      if (a && typeof gtag === 'function') {
+        gtag('event', 'begin_checkout', {
+          link_url: a.href,
+          link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80)
+        });
+      }
+    });
+  </script>
 </head>
 <body>
   <div class="demo-banner" id="demoBanner">
     <div class="banner-left">
-      <a class="d-btn" href="index.html">← <span class="hide-sm">Overview</span></a>
+      <a class="d-btn" href="./">← <span class="hide-sm">Overview</span></a>
       <div class="banner-copy">✦ <b>Interactive Preview</b> — Paste up to 20 names, test fair no-repeat draw, Void &amp; Redraw, confetti &amp; audio.</div>
     </div>
     <div class="demo-actions">
       <button class="d-btn" id="rosterBtn" title="Paste up to 20 custom names">👥 <span class="hide-sm">Paste </span>Names</button>
       <button class="d-btn" id="themeBtn" title="Switch Royal Gold / Cyber Neon">🎨<span class="hide-sm"> Theme</span></button>
       <button class="d-btn" id="soundBtn" title="Toggle synthesized sound effects">🔊</button>
-      <a class="d-btn cta" href="index.html#pricing">Get Pro <span class="hide-sm">($14.90)</span></a>
+      <a class="d-btn cta" href="./#pricing">Get Pro <span class="hide-sm">($14.90)</span></a>
     </div>
   </div>
 
@@ -284,7 +301,7 @@
       <div class="modal-actions">
         <button class="d-btn danger" id="voidRedrawBtn" style="padding:10px 16px;">✕ Void &amp; Redraw</button>
         <button class="d-btn" id="closeModal" style="padding:10px 18px;">Continue Drawing</button>
-        <a class="d-btn cta" href="index.html#pricing" style="padding:10px 18px;">Unlock Full Edition</a>
+        <a class="d-btn cta" href="./#pricing" style="padding:10px 18px;">Unlock Full Edition</a>
       </div>
     </div>
   </div>
@@ -317,7 +334,7 @@
       <div class="wp-list" id="winnersListMob" style="max-height:46vh;margin-bottom:14px;"></div>
       <div class="modal-actions" style="justify-content:space-between;">
         <button class="d-btn danger" id="resetPoolMob">♻ Reset Demo Pool</button>
-        <a class="d-btn cta" href="index.html#pricing" style="padding:9px 16px;">Unlock Full Pro</a>
+        <a class="d-btn cta" href="./#pricing" style="padding:9px 16px;">Unlock Full Pro</a>
       </div>
     </div>
   </div>

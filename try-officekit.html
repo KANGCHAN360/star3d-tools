@@ -124,11 +124,28 @@
     @media (max-width:900px) { .seo-section { grid-template-columns:1fr; } }
     @media (max-width:600px) { .limit-note { margin-left:0; width:100%; text-align:center; } .pane { padding:12px; } }
   </style>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-N8Y7PR35Z7"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-N8Y7PR35Z7');
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href*="creem.io/payment/"]') : null;
+      if (a && typeof gtag === 'function') {
+        gtag('event', 'begin_checkout', {
+          link_url: a.href,
+          link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80)
+        });
+      }
+    });
+  </script>
 </head>
 <body>
   <header>
     <div class="nav">
-      <a class="logo" href="index.html">✦ <span>Star3D Tools</span> <span class="free-pill">FREE ONLINE TOOL · ZERO UPLOADS</span></a>
+      <a class="logo" href="./">✦ <span>Star3D Tools</span> <span class="free-pill">FREE ONLINE TOOL · ZERO UPLOADS</span></a>
       <div class="nav-links">
         <a href="try-officekit.html" style="color:#7dd3fc;font-weight:800;">Free Excel Merger</a>
         <a href="try-dataclean.html">Free CSV Cleaner</a>
@@ -137,7 +154,7 @@
         <a href="try-qrlabel.html">Free QR Maker</a>
         <a href="demo.html">3D Draw Demo</a>
         <a href="officekit.html">OfficeKit ($14.90)</a>
-        <a href="index.html#bundle" style="color:#fbbf24;font-weight:800;">All 6 Tools ($19.90)</a>
+        <a href="./#bundle" style="color:#fbbf24;font-weight:800;">All 6 Tools ($19.90)</a>
       </div>
     </div>
   </header>
@@ -258,8 +275,8 @@
           <li>PDF Receipt 2-up / 4-up Imposer (A4 &amp; Letter)</li>
           <li>Batch Anti-Theft Image Watermark &amp; Compressor</li>
         </ul>
-        <a class="btn btn-primary" style="width:100%;margin-bottom:10px;background:linear-gradient(135deg,#38bdf8,#2563eb);" href="https://www.creem.io/payment/prod_4tpKLCs2BOs8T9yePgxGpJ" target="_blank" rel="noopener">Buy OfficeKit Pro — $14.90 →</a>
-        <a class="btn btn-amber" style="width:100%;" href="https://www.creem.io/payment/prod_3ZtiXPakL9j4OfSvNrS1i7" target="_blank" rel="noopener">Get All 6 Tools Bundle — $19.90</a>
+        <a class="btn btn-primary" style="width:100%;margin-bottom:10px;background:linear-gradient(135deg,#38bdf8,#2563eb);" href="https://www.creem.io/payment/prod_4tpKLCs2BOs8T9yePgxGpJ" target="_blank" rel="noopener nofollow">Buy OfficeKit Pro — $14.90 →</a>
+        <a class="btn btn-amber" style="width:100%;" href="https://www.creem.io/payment/prod_3ZtiXPakL9j4OfSvNrS1i7" target="_blank" rel="noopener nofollow">Get All 6 Tools Bundle — $19.90</a>
         <div style="font-size:11.5px;color:#94a3b8;text-align:center;margin-top:10px;">Includes OfficeKit + PDFStudio + DataClean + InvoiceGen + QR Studio + 3D Draw (EN+CN)</div>
       </div>
     </div>
@@ -270,8 +287,8 @@
       <h3 id="modalTitle">Unlock Unlimited Batch Processing</h3>
       <p id="modalDesc">The free online version processes up to 3 files (300 rows) for merging or 5 groups (150 rows) for splitting. Upgrade to OfficeKit Pro for unlimited workbooks plus HR Payroll &amp; PDF 4-up tools—100% offline forever.</p>
       <div class="modal-btns">
-        <a class="btn btn-primary" href="https://www.creem.io/payment/prod_4tpKLCs2BOs8T9yePgxGpJ" target="_blank" rel="noopener">Unlock OfficeKit Pro ($14.90 Lifetime) →</a>
-        <a class="btn btn-amber" href="https://www.creem.io/payment/prod_3ZtiXPakL9j4OfSvNrS1i7" target="_blank" rel="noopener">Or Get All 6 Star3D Tools ($19.90 · Save 78%)</a>
+        <a class="btn btn-primary" href="https://www.creem.io/payment/prod_4tpKLCs2BOs8T9yePgxGpJ" target="_blank" rel="noopener nofollow">Unlock OfficeKit Pro ($14.90 Lifetime) →</a>
+        <a class="btn btn-amber" href="https://www.creem.io/payment/prod_3ZtiXPakL9j4OfSvNrS1i7" target="_blank" rel="noopener nofollow">Or Get All 6 Star3D Tools ($19.90 · Save 78%)</a>
         <button class="btn btn-outline" style="background:transparent;color:#94a3b8;border-color:#334155;" id="closeModalBtn">Continue Using Free Version</button>
       </div>
     </div>
@@ -286,7 +303,7 @@
     <a href="try-invoicegen.html">Free Invoice Maker</a> ·
     <a href="try-pdfstudio.html">Free PDF Tool</a> ·
     <a href="try-qrlabel.html">Free QR Maker</a> ·
-    <a href="index.html">Home</a> ·
+    <a href="./">Home</a> ·
     <a href="privacy.html">Privacy</a>
   </footer>
 

@@ -130,13 +130,30 @@
     .mobile-subnav a { flex-shrink: 0; font-weight: 700; }
     @media (max-width: 900px) { .nav-links { display: none; } .mobile-subnav { display: flex; } }
   </style>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-N8Y7PR35Z7"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-N8Y7PR35Z7');
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href*="creem.io/payment/"]') : null;
+      if (a && typeof gtag === 'function') {
+        gtag('event', 'begin_checkout', {
+          link_url: a.href,
+          link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80)
+        });
+      }
+    });
+  </script>
 </head>
 <body>
   <header>
     <div class="container nav">
-      <a class="logo" href="index.html">✦ <span>Star3D Tools</span></a>
+      <a class="logo" href="./">✦ <span>Star3D Tools</span></a>
       <nav class="nav-links">
-        <a href="index.html">3D Lucky Draw</a>
+        <a href="./">3D Lucky Draw</a>
         <a href="officekit.html" class="active">OfficeKit</a>
         <a href="invoicegen.html">InvoiceGen</a>
         <a href="qrlabel.html">QR &amp; Label</a>
@@ -148,7 +165,7 @@
     </div>
     <div class="mobile-subnav" aria-label="Quick product links">
       <a href="try-officekit.html" style="color:#7dd3fc;">▶ Free Excel Merger</a>
-      <a href="index.html">3D Lucky Draw</a>
+      <a href="./">3D Lucky Draw</a>
       <a href="invoicegen.html">InvoiceGen</a>
       <a href="qrlabel.html">QR Studio</a>
       <a href="dataclean.html">DataClean</a>
@@ -248,7 +265,7 @@
               <li>Batch Anti-Theft Image Watermark &amp; Compressor</li>
               <li>3-Minute Quick Start Guide</li>
             </ul>
-            <a class="btn btn-outline" href="https://www.creem.io/payment/prod_4tpKLCs2BOs8T9yePgxGpJ" target="_blank" rel="noopener">Purchase Standard ($14.90)</a>
+            <a class="btn btn-outline" href="https://www.creem.io/payment/prod_4tpKLCs2BOs8T9yePgxGpJ" target="_blank" rel="noopener nofollow">Purchase Standard ($14.90)</a>
           </div>
 
           <div class="p-card featured">
@@ -264,12 +281,12 @@
               <li><b>QR &amp; Label Studio</b> (500+ Batch Static QR Tags &amp; Vector PDF)</li>
               <li><b>3D Lucky Draw Pro</b> (Offline 3D Gala Raffle) + Suite Launcher</li>
             </ul>
-            <a class="btn btn-primary" href="https://www.creem.io/payment/prod_3ZtiXPakL9j4OfSvNrS1i7" target="_blank" rel="noopener">Get All 6 Tools Bundle ($19.90)</a>
+            <a class="btn btn-primary" href="https://www.creem.io/payment/prod_3ZtiXPakL9j4OfSvNrS1i7" target="_blank" rel="noopener nofollow">Get All 6 Tools Bundle ($19.90)</a>
           </div>
         </div>
         <p style="text-align:center;color:var(--muted);font-size:13px;margin-top:22px;">
-          Need an agency invoice strictly for OfficeKit Pro (EN+CN + 24h Priority Support)? <a href="https://www.creem.io/payment/prod_4pmKH99KDFLg0Uk8qEvaWV" target="_blank" rel="noopener" style="color:var(--blue);text-decoration:underline;">Standalone Pro Pack ($29.00) →</a><br/>
-          Secure checkout &amp; global tax invoicing powered by Creem (Merchant of Record). Instant ZIP download after payment. Covered by our <a href="refund.html" style="color:var(--blue);text-decoration:underline;">7-Day Refund Policy</a>.
+          Need a single-product procurement invoice strictly for OfficeKit Pro (with 24h 1-on-1 setup support)? <a href="https://www.creem.io/payment/prod_4pmKH99KDFLg0Uk8qEvaWV" target="_blank" rel="noopener nofollow" style="color:var(--blue);text-decoration:underline;">Standalone Pro Pack ($29.00) →</a> (Most buyers save more with the <b>$19.90 6-in-1 Bundle</b> above, which already includes commercial rights for all 6 tools.)<br/>
+          Secure checkout &amp; global tax invoicing powered by Creem (Merchant of Record). Listed prices are in USD; local VAT/sales tax may apply at checkout depending on your region. Instant ZIP download after payment. Covered by our <a href="refund.html" style="color:var(--blue);text-decoration:underline;">7-Day Refund Policy</a>.
         </p>
       </div>
     </section>
@@ -306,7 +323,7 @@
         <a href="try-pdfstudio.html">Free PDF Tool</a>
         <a href="try-dataclean.html">Free CSV Cleaner</a>
         <a href="try-qrlabel.html">Free QR Generator</a>
-        <a href="index.html">3D Lucky Draw</a>
+        <a href="./">3D Lucky Draw</a>
         <a href="officekit.html">OfficeKit 5-in-1</a>
         <a href="invoicegen.html">InvoiceGen Pro</a>
         <a href="qrlabel.html">QR &amp; Label Studio</a>

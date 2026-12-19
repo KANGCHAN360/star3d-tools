@@ -130,13 +130,30 @@
     .mobile-subnav a { flex-shrink: 0; font-weight: 700; }
     @media (max-width: 900px) { .nav-links { display: none; } .mobile-subnav { display: flex; } }
   </style>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-N8Y7PR35Z7"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-N8Y7PR35Z7');
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href*="creem.io/payment/"]') : null;
+      if (a && typeof gtag === 'function') {
+        gtag('event', 'begin_checkout', {
+          link_url: a.href,
+          link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80)
+        });
+      }
+    });
+  </script>
 </head>
 <body>
   <header>
     <div class="container nav">
-      <a class="logo" href="index.html">✦ <span>Star3D Tools</span></a>
+      <a class="logo" href="./">✦ <span>Star3D Tools</span></a>
       <nav class="nav-links">
-        <a href="index.html">3D Lucky Draw</a>
+        <a href="./">3D Lucky Draw</a>
         <a href="officekit.html">OfficeKit</a>
         <a href="invoicegen.html">InvoiceGen</a>
         <a href="qrlabel.html">QR &amp; Label</a>
@@ -148,7 +165,7 @@
     </div>
     <div class="mobile-subnav" aria-label="Quick product links">
       <a href="try-dataclean.html" style="color:var(--teal);">▶ Free Online Tool</a>
-      <a href="index.html">3D Lucky Draw</a>
+      <a href="./">3D Lucky Draw</a>
       <a href="officekit.html">OfficeKit</a>
       <a href="invoicegen.html">InvoiceGen</a>
       <a href="qrlabel.html">QR Studio</a>
@@ -246,7 +263,7 @@
               <li>Column Split/Merge, Date/Currency Normalize &amp; RegExp</li>
               <li>Clean XLSX, UTF-8 BOM CSV, JSON &amp; Compliance ZIP Export</li>
             </ul>
-            <a class="btn btn-outline" href="https://www.creem.io/payment/prod_1pv42v6shNX6Fuz1LYsujN" target="_blank" rel="noopener">Purchase Early Bird ($7.90)</a>
+            <a class="btn btn-outline" href="https://www.creem.io/payment/prod_1pv42v6shNX6Fuz1LYsujN" target="_blank" rel="noopener nofollow">Purchase Early Bird ($7.90)</a>
           </div>
 
           <div class="p-card featured">
@@ -261,11 +278,11 @@
               <li>Commercial License for Team &amp; Client Data Processing</li>
               <li>Free Minor Updates (v1.x) &amp; 24h Priority Support</li>
             </ul>
-            <a class="btn btn-primary" href="https://www.creem.io/payment/prod_3ZtiXPakL9j4OfSvNrS1i7" target="_blank" rel="noopener">Get All 6 Tools Bundle ($19.90)</a>
+            <a class="btn btn-primary" href="https://www.creem.io/payment/prod_3ZtiXPakL9j4OfSvNrS1i7" target="_blank" rel="noopener nofollow">Get All 6 Tools Bundle ($19.90)</a>
           </div>
         </div>
         <p style="text-align:center;color:var(--muted);font-size:13px;margin-top:22px;">
-          Secure checkout &amp; global tax handling powered by Creem (Merchant of Record). Covered by our <a href="refund.html" style="color:var(--teal);text-decoration:underline;">7-Day Refund Policy</a>.
+          Secure checkout &amp; global tax handling powered by Creem (Merchant of Record). Listed prices are in USD; local VAT/sales tax may apply at checkout depending on your region. Covered by our <a href="refund.html" style="color:var(--teal);text-decoration:underline;">7-Day Refund Policy</a>.
         </p>
       </div>
     </section>
@@ -302,7 +319,7 @@
         <a href="try-pdfstudio.html">Free PDF Tool</a>
         <a href="try-dataclean.html">Free CSV Cleaner</a>
         <a href="try-qrlabel.html">Free QR Generator</a>
-        <a href="index.html">3D Lucky Draw</a>
+        <a href="./">3D Lucky Draw</a>
         <a href="officekit.html">OfficeKit 5-in-1</a>
         <a href="invoicegen.html">InvoiceGen Pro</a>
         <a href="qrlabel.html">QR &amp; Label Studio</a>

@@ -103,11 +103,28 @@
     @media (max-width:900px) { .seo-section { grid-template-columns:1fr; } }
     @media (max-width:600px) { .limit-note { margin-left:0; width:100%; text-align:center; } .drop-inline { margin:12px 12px 0; } .stats, .action-strip { padding-left:12px; padding-right:12px; } }
   </style>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-N8Y7PR35Z7"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-N8Y7PR35Z7');
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href*="creem.io/payment/"]') : null;
+      if (a && typeof gtag === 'function') {
+        gtag('event', 'begin_checkout', {
+          link_url: a.href,
+          link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80)
+        });
+      }
+    });
+  </script>
 </head>
 <body>
   <header>
     <div class="nav">
-      <a class="logo" href="index.html">✦ <span>Star3D Tools</span> <span class="free-pill">FREE ONLINE TOOL · ZERO UPLOADS</span></a>
+      <a class="logo" href="./">✦ <span>Star3D Tools</span> <span class="free-pill">FREE ONLINE TOOL · ZERO UPLOADS</span></a>
       <div class="nav-links">
         <a href="try-dataclean.html" style="color:#2dd4bf;font-weight:800;">Free CSV Cleaner</a>
         <a href="try-officekit.html">Free Excel Merger</a>
@@ -116,7 +133,7 @@
         <a href="try-qrlabel.html">Free Batch QR Generator</a>
         <a href="demo.html">3D Draw Demo</a>
         <a href="dataclean.html">DataClean Pro ($7.90)</a>
-        <a href="index.html#bundle" style="color:#fbbf24;font-weight:800;">All 6 Tools ($19.90)</a>
+        <a href="./#bundle" style="color:#fbbf24;font-weight:800;">All 6 Tools ($19.90)</a>
       </div>
     </div>
   </header>
@@ -206,14 +223,14 @@
           <li>Compliance Pack (.zip) + Removed Duplicates CSV</li>
           <li>Single offline HTML5 file (Win &amp; Mac, Airplane Mode)</li>
         </ul>
-        <a class="btn btn-amber" href="https://www.creem.io/payment/prod_1pv42v6shNX6Fuz1LYsujN" target="_blank" rel="noopener" style="width:100%;margin-bottom:10px;padding:11px;">Get DataClean Pro ($7.90) →</a>
-        <a class="btn btn-outline" href="https://www.creem.io/payment/prod_3ZtiXPakL9j4OfSvNrS1i7" target="_blank" rel="noopener" style="width:100%;background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.22);padding:10px;">Or All 6 Offline Tools ($19.90)</a>
+        <a class="btn btn-amber" href="https://www.creem.io/payment/prod_1pv42v6shNX6Fuz1LYsujN" target="_blank" rel="noopener nofollow" style="width:100%;margin-bottom:10px;padding:11px;">Get DataClean Pro ($7.90) →</a>
+        <a class="btn btn-outline" href="https://www.creem.io/payment/prod_3ZtiXPakL9j4OfSvNrS1i7" target="_blank" rel="noopener nofollow" style="width:100%;background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.22);padding:10px;">Or All 6 Offline Tools ($19.90)</a>
       </aside>
     </section>
   </main>
 
   <footer>
-    © 2026–2027 Star3D Tools · <a href="index.html" style="text-decoration:underline;">Home</a> · <a href="try-qrlabel.html" style="text-decoration:underline;">Free Batch QR Generator</a> · <a href="dataclean.html" style="text-decoration:underline;">DataClean Pro</a> · <a href="privacy.html" style="text-decoration:underline;">Privacy</a> · <a href="mailto:luc131538@gmail.com" style="text-decoration:underline;">Report Bug / Feedback</a>
+    © 2026–2027 Star3D Tools · <a href="./" style="text-decoration:underline;">Home</a> · <a href="try-qrlabel.html" style="text-decoration:underline;">Free Batch QR Generator</a> · <a href="dataclean.html" style="text-decoration:underline;">DataClean Pro</a> · <a href="privacy.html" style="text-decoration:underline;">Privacy</a> · <a href="mailto:luc131538@gmail.com" style="text-decoration:underline;">Report Bug / Feedback</a>
   </footer>
 
   <div class="modal-bg" id="upModal">
@@ -221,8 +238,8 @@
       <h3 id="upTitle">Unlock Unlimited Offline Power</h3>
       <p id="upDesc">Your free CSV has been cleaned locally! Want unlimited 50,000+ rows, native Excel (.xlsx), Compliance Audit ZIPs, and a standalone Airplane-Mode HTML5 file?</p>
       <div class="modal-btns">
-        <a class="btn btn-amber" href="https://www.creem.io/payment/prod_1pv42v6shNX6Fuz1LYsujN" target="_blank" rel="noopener" style="padding:11px;">Get DataClean Pro — $7.90 Early Bird (One-Time)</a>
-        <a class="btn btn-teal" href="https://www.creem.io/payment/prod_3ZtiXPakL9j4OfSvNrS1i7" target="_blank" rel="noopener" style="padding:11px;">Get All 6 Star3D Offline Tools — $19.90 (Save 78%)</a>
+        <a class="btn btn-amber" href="https://www.creem.io/payment/prod_1pv42v6shNX6Fuz1LYsujN" target="_blank" rel="noopener nofollow" style="padding:11px;">Get DataClean Pro — $7.90 Early Bird (One-Time)</a>
+        <a class="btn btn-teal" href="https://www.creem.io/payment/prod_3ZtiXPakL9j4OfSvNrS1i7" target="_blank" rel="noopener nofollow" style="padding:11px;">Get All 6 Star3D Offline Tools — $19.90 (Save 78%)</a>
         <button class="btn btn-outline" id="btnCloseModal" style="background:transparent;color:#94a3b8;border-color:#334155;">Continue Using Free Edition</button>
       </div>
     </div>

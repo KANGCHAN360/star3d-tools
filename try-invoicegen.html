@@ -203,11 +203,28 @@
       .paper-sheet { box-shadow:none !important; transform:none !important; margin:0 !important; width:100% !important; min-height:auto !important; }
     }
   </style>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-N8Y7PR35Z7"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-N8Y7PR35Z7');
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href*="creem.io/payment/"]') : null;
+      if (a && typeof gtag === 'function') {
+        gtag('event', 'begin_checkout', {
+          link_url: a.href,
+          link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80)
+        });
+      }
+    });
+  </script>
 </head>
 <body>
   <header class="site-hdr">
     <div class="nav">
-      <a class="logo" href="index.html">✦ <span>Star3D Tools</span> <span class="free-pill">FREE LOCAL INVOICE ENGINE · ZERO UPLOADS</span></a>
+      <a class="logo" href="./">✦ <span>Star3D Tools</span> <span class="free-pill">FREE LOCAL INVOICE ENGINE · ZERO UPLOADS</span></a>
       <div class="nav-links">
         <a href="try-invoicegen.html" style="color:#7dd3fc;font-weight:800;">Free Invoice Maker</a>
         <a href="try-officekit.html">Free Excel Merger</a>
@@ -215,7 +232,7 @@
         <a href="try-dataclean.html">Free CSV Cleaner</a>
         <a href="try-qrlabel.html">Free QR Maker</a>
         <a href="invoicegen.html">InvoiceGen Pro ($14.90)</a>
-        <a href="index.html#bundle" style="color:#fbbf24;font-weight:800;">All 6 Tools ($19.90)</a>
+        <a href="./#bundle" style="color:#fbbf24;font-weight:800;">All 6 Tools ($19.90)</a>
       </div>
     </div>
   </header>
@@ -485,14 +502,14 @@
           <li>1-Click Quote-to-Invoice &amp; JSON Backup/Restore</li>
           <li>Standalone Offline HTML5 File (Win &amp; Mac)</li>
         </ul>
-        <a class="btn btn-amber" href="https://www.creem.io/payment/prod_2ubDwO4kW8MqFFEsBLrEEl" target="_blank" rel="noopener" style="width:100%;margin-bottom:10px;padding:11px;">Get InvoiceGen Standard ($14.90) →</a>
-        <a class="btn btn-outline" href="https://www.creem.io/payment/prod_3ZtiXPakL9j4OfSvNrS1i7" target="_blank" rel="noopener" style="width:100%;background:rgba(255,255,255,0.1);color:#fff;border-color:#fbbf24;padding:10px;">★ Best Value: All 6 Tools EN+CN ($19.90)</a>
+        <a class="btn btn-amber" href="https://www.creem.io/payment/prod_2ubDwO4kW8MqFFEsBLrEEl" target="_blank" rel="noopener nofollow" style="width:100%;margin-bottom:10px;padding:11px;">Get InvoiceGen Standard ($14.90) →</a>
+        <a class="btn btn-outline" href="https://www.creem.io/payment/prod_3ZtiXPakL9j4OfSvNrS1i7" target="_blank" rel="noopener nofollow" style="width:100%;background:rgba(255,255,255,0.1);color:#fff;border-color:#fbbf24;padding:10px;">★ Best Value: All 6 Tools EN+CN ($19.90)</a>
       </aside>
     </section>
   </main>
 
   <footer>
-    © 2026–2027 Star3D Tools · <a href="index.html" style="text-decoration:underline;">Home</a> · <a href="try-pdfstudio.html" style="text-decoration:underline;">Free PDF Tool</a> · <a href="try-dataclean.html" style="text-decoration:underline;">Free CSV Cleaner</a> · <a href="try-qrlabel.html" style="text-decoration:underline;">Free QR Maker</a> · <a href="demo.html" style="text-decoration:underline;">3D Draw Demo</a> · <a href="invoicegen.html" style="text-decoration:underline;">InvoiceGen Pro</a> · <a href="privacy.html" style="text-decoration:underline;">Privacy</a> · <a href="mailto:luc131538@gmail.com" style="text-decoration:underline;">Feedback</a>
+    © 2026–2027 Star3D Tools · <a href="./" style="text-decoration:underline;">Home</a> · <a href="try-pdfstudio.html" style="text-decoration:underline;">Free PDF Tool</a> · <a href="try-dataclean.html" style="text-decoration:underline;">Free CSV Cleaner</a> · <a href="try-qrlabel.html" style="text-decoration:underline;">Free QR Maker</a> · <a href="demo.html" style="text-decoration:underline;">3D Draw Demo</a> · <a href="invoicegen.html" style="text-decoration:underline;">InvoiceGen Pro</a> · <a href="privacy.html" style="text-decoration:underline;">Privacy</a> · <a href="mailto:luc131538@gmail.com" style="text-decoration:underline;">Feedback</a>
   </footer>
 
   <div class="modal-bg" id="upModal">
@@ -500,8 +517,8 @@
       <h3 id="upTitle">Unlock Full Offline InvoiceGen Pro</h3>
       <p id="upDesc">Your PDF was generated 100% locally with zero watermark! Upgrade once for unlimited line items, custom company logo/stamp, saved Client Address Book, Invoice Ledger, and Airplane-Mode HTML5 file.</p>
       <div class="modal-btns">
-        <a class="btn btn-amber" href="https://www.creem.io/payment/prod_3ZtiXPakL9j4OfSvNrS1i7" target="_blank" rel="noopener" style="padding:11px;">★ Best Value: All 6 Offline Tools EN+CN — $19.90 (Save 78%)</a>
-        <a class="btn btn-primary" href="https://www.creem.io/payment/prod_2ubDwO4kW8MqFFEsBLrEEl" target="_blank" rel="noopener" style="padding:11px;">Get InvoiceGen Pro Standalone — $14.90 (One-Time)</a>
+        <a class="btn btn-amber" href="https://www.creem.io/payment/prod_3ZtiXPakL9j4OfSvNrS1i7" target="_blank" rel="noopener nofollow" style="padding:11px;">★ Best Value: All 6 Offline Tools EN+CN — $19.90 (Save 78%)</a>
+        <a class="btn btn-primary" href="https://www.creem.io/payment/prod_2ubDwO4kW8MqFFEsBLrEEl" target="_blank" rel="noopener nofollow" style="padding:11px;">Get InvoiceGen Pro Standalone — $14.90 (One-Time)</a>
         <button class="btn btn-outline" id="btnCloseModal" type="button" style="background:transparent;color:#94a3b8;border-color:#334155;">Continue Using Free Edition</button>
       </div>
     </div>

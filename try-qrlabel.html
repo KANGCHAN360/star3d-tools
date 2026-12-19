@@ -89,11 +89,28 @@
     @media (max-width:960px) { .workspace, .seo-section { grid-template-columns:1fr; } .label-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
     @media (max-width:560px) { .label-grid { grid-template-columns:1fr; } .row2 { grid-template-columns:1fr; } }
   </style>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-N8Y7PR35Z7"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-N8Y7PR35Z7');
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href*="creem.io/payment/"]') : null;
+      if (a && typeof gtag === 'function') {
+        gtag('event', 'begin_checkout', {
+          link_url: a.href,
+          link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80)
+        });
+      }
+    });
+  </script>
 </head>
 <body>
   <header>
     <div class="nav">
-      <a class="logo" href="index.html">✦ <span>Star3D Tools</span> <span class="free-pill">FREE STATIC QR ENGINE</span></a>
+      <a class="logo" href="./">✦ <span>Star3D Tools</span> <span class="free-pill">FREE STATIC QR ENGINE</span></a>
       <div class="nav-links">
         <a href="try-dataclean.html">Free CSV Cleaner</a>
         <a href="try-officekit.html">Free Excel Merger</a>
@@ -102,7 +119,7 @@
         <a href="try-qrlabel.html" style="color:#34d399;font-weight:800;">Free Batch QR Generator</a>
         <a href="demo.html">3D Draw Demo</a>
         <a href="qrlabel.html">QR Studio ($14.90)</a>
-        <a href="index.html#bundle" style="color:#fbbf24;font-weight:800;">All 6 Tools ($19.90)</a>
+        <a href="./#bundle" style="color:#fbbf24;font-weight:800;">All 6 Tools ($19.90)</a>
       </div>
     </div>
   </header>
@@ -179,14 +196,14 @@
           <li>Batch Individual Named PNGs to ZIP</li>
           <li>100% Offline Single HTML5 File (Win &amp; Mac)</li>
         </ul>
-        <a class="btn btn-amber" href="https://www.creem.io/payment/prod_7Bh19pW8zeAdccBk0npbYb" target="_blank" rel="noopener" style="width:100%;margin-bottom:10px;">Get QR Studio Standard ($14.90) →</a>
-        <a class="btn btn-outline" href="https://www.creem.io/payment/prod_3ZtiXPakL9j4OfSvNrS1i7" target="_blank" rel="noopener" style="width:100%;background:rgba(255,255,255,0.1);color:#fff;border-color:#fbbf24;">★ Best Value: All 6 Tools EN+CN ($19.90)</a>
+        <a class="btn btn-amber" href="https://www.creem.io/payment/prod_7Bh19pW8zeAdccBk0npbYb" target="_blank" rel="noopener nofollow" style="width:100%;margin-bottom:10px;">Get QR Studio Standard ($14.90) →</a>
+        <a class="btn btn-outline" href="https://www.creem.io/payment/prod_3ZtiXPakL9j4OfSvNrS1i7" target="_blank" rel="noopener nofollow" style="width:100%;background:rgba(255,255,255,0.1);color:#fff;border-color:#fbbf24;">★ Best Value: All 6 Tools EN+CN ($19.90)</a>
       </aside>
     </section>
   </main>
 
   <footer>
-    © 2026–2027 Star3D Tools · <a href="index.html" style="text-decoration:underline;">Home</a> · <a href="try-dataclean.html" style="text-decoration:underline;">Free CSV Cleaner</a> · <a href="demo.html" style="text-decoration:underline;">3D Draw Demo</a> · <a href="qrlabel.html" style="text-decoration:underline;">QR Studio</a> · <a href="pdfstudio.html" style="text-decoration:underline;">PDFStudio</a> · <a href="privacy.html" style="text-decoration:underline;">Privacy</a> · <a href="mailto:luc131538@gmail.com" style="text-decoration:underline;">Report Bug / Feedback</a>
+    © 2026–2027 Star3D Tools · <a href="./" style="text-decoration:underline;">Home</a> · <a href="try-dataclean.html" style="text-decoration:underline;">Free CSV Cleaner</a> · <a href="demo.html" style="text-decoration:underline;">3D Draw Demo</a> · <a href="qrlabel.html" style="text-decoration:underline;">QR Studio</a> · <a href="pdfstudio.html" style="text-decoration:underline;">PDFStudio</a> · <a href="privacy.html" style="text-decoration:underline;">Privacy</a> · <a href="mailto:luc131538@gmail.com" style="text-decoration:underline;">Report Bug / Feedback</a>
   </footer>
 
   <div class="modal-bg" id="upModal">
@@ -194,8 +211,8 @@
       <h3 id="upTitle">Unlock 500+ Labels &amp; Vector PDF Pro</h3>
       <p id="upDesc">The free online tool supports up to 12 labels per sheet. Unlock unlimited tags, custom company logo, zero footer, multi-page vector PDF &amp; batch PNG ZIP for a one-time $14.90 — or get all 6 Star3D tools for $19.90.</p>
       <div style="display:flex;flex-direction:column;gap:10px;">
-        <a class="btn btn-amber" href="https://www.creem.io/payment/prod_3ZtiXPakL9j4OfSvNrS1i7" target="_blank" rel="noopener">★ Best Value: All 6 Offline Tools EN+CN — $19.90 (Save 78%)</a>
-        <a class="btn btn-green" href="https://www.creem.io/payment/prod_7Bh19pW8zeAdccBk0npbYb" target="_blank" rel="noopener">Get QR &amp; Label Studio Standalone — $14.90 (One-Time)</a>
+        <a class="btn btn-amber" href="https://www.creem.io/payment/prod_3ZtiXPakL9j4OfSvNrS1i7" target="_blank" rel="noopener nofollow">★ Best Value: All 6 Offline Tools EN+CN — $19.90 (Save 78%)</a>
+        <a class="btn btn-green" href="https://www.creem.io/payment/prod_7Bh19pW8zeAdccBk0npbYb" target="_blank" rel="noopener nofollow">Get QR &amp; Label Studio Standalone — $14.90 (One-Time)</a>
         <button class="btn btn-outline" id="btnCloseModal" style="background:transparent;color:#94a3b8;border-color:#334155;">Keep Using Free Edition</button>
       </div>
     </div>
